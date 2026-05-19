@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Bookstore Catalog</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            Bookstore Catalog
+        </div>
+        <div class="navbar-links">
+            <a href="/">Trang chủ</a>
+            <a href="/Books">Danh sách sách</a>
+            <a href="/Books/Stats">Thống kê</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    <footer class="footer">
+        <p>Bookstore Catalog</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+@model List<BookListItemViewModel>
+
+@{
+    ViewData["Title"] = "Book Catalog";
+    var totalItems = Model.Count;
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Book Catalog</h2>
+        <p class="page-description">
+            Danh sách @totalItems đầu sách trong kho. Bấm vào tên sách để xem chi tiết.
+        </p>
+    </div>
+    <a class="btn btn-secondary" href="/Books/Stats">Xem thống kê</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-state">
+        <p>Hiện chưa có sách nào trong kho.</p>
+    </div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ISBN</th>
+                <th>Tên sách</th>
+                <th>Tác giả</th>
+                <th>Thể loại</th>
+                <th>Giá bán</th>
+                <th>Tồn kho</th>
+                <th>Giá trị tồn</th>
+                <th>Trạng thái</th>
+                <th>Chi tiết</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td><code>@item.Isbn</code></td>
+                    <td><strong>@item.Title</strong></td>
+                    <td>@item.Author</td>
+                    <td>@item.Genre</td>
+                    <td>@item.PriceText</td>
+                    <td>@item.Quantity cuốn</td>
+                    <td>@item.InventoryValueText</td>
+                    <td>
+                        <span class="@item.StockStatusClass">@item.StockStatus</span>
+                    </td>
+                    <td>
+                        <a class="btn btn-sm btn-light" href="/Books/Detail/@item.Id">Xem</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<p class="mt-4">
+    <a class="btn btn-light" href="/">← Quay lại trang chủ</a>
+</p>

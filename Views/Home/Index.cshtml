@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="hero">
+    <h1 class="hero-title">Bookstore Catalog</h1>
+    <p class="hero-description">
+        Hệ thống quản lý tồn kho sách dành cho các cửa hàng sách nhỏ.
+        Nhân viên có thể tra cứu nhanh tình trạng sách, xem chi tiết từng đầu sách
+        và theo dõi tổng quan kho hàng.
+    </p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="/Books">Xem danh sách sách</a>
+        <a class="btn btn-secondary" href="/Books/Stats">Xem thống kê kho</a>
+    </div>
+</div>
+
+<div class="feature-grid">
+    <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Danh sách đầu sách</h3>
+        <p>Xem toàn bộ sách trong kho với thông tin mã ISBN, thể loại, giá bán và tình trạng tồn kho.</p>
+        <a href="/Books" class="btn btn-light">Xem ngay →</a>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Chi tiết từng cuốn</h3>
+        <p>Xem đầy đủ thông tin của một cuốn sách: tác giả, nhà xuất bản, ngày phát hành, gợi ý nhập hàng.</p>
+        <a href="/Books/Detail/1" class="btn btn-light">Xem mẫu →</a>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Thống kê tồn kho</h3>
+        <p>Theo dõi tổng giá trị kho hàng, số đầu sách hết hàng và các chỉ số quan trọng khác.</p>
+        <a href="/Books/Stats" class="btn btn-light">Xem thống kê →</a>
+    </div>
+</div>

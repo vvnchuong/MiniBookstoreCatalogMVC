@@ -1,0 +1,115 @@
+@model BookDetailViewModel
+
+@{
+    ViewData["Title"] = "Book Detail";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Book Detail</h2>
+        <p class="page-description">Thông tin chi tiết của cuốn sách trong kho.</p>
+    </div>
+    <a class="btn btn-light" href="/Books">← Quay lại danh sách</a>
+</div>
+
+<div class="detail-layout">
+    <div>
+        <table class="table table-bordered">
+            <tr>
+                <th>ID</th>
+                <td>@Model.Id</td>
+            </tr>
+            <tr>
+                <th>ISBN</th>
+                <td><code>@Model.Isbn</code></td>
+            </tr>
+            <tr>
+                <th>Tên sách</th>
+                <td><strong>@Model.Title</strong></td>
+            </tr>
+            <tr>
+                <th>Tác giả</th>
+                <td>@Model.Author</td>
+            </tr>
+            <tr>
+                <th>Thể loại</th>
+                <td>@Model.Genre</td>
+            </tr>
+            <tr>
+                <th>Nhà xuất bản</th>
+                <td>@Model.Publisher</td>
+            </tr>
+            <tr>
+                <th>Giá bán</th>
+                <td>@Model.PriceText</td>
+            </tr>
+            <tr>
+                <th>Tồn kho hiện tại</th>
+                <td>@Model.Quantity cuốn</td>
+            </tr>
+            <tr>
+                <th>Mức tồn tối thiểu</th>
+                <td>@Model.MinStock cuốn</td>
+            </tr>
+            <tr>
+                <th>Giá trị tồn kho</th>
+                <td>@Model.InventoryValueText</td>
+            </tr>
+            <tr>
+                <th>Trạng thái</th>
+                <td>@Model.StockStatus</td>
+            </tr>
+            <tr>
+                <th>Gợi ý nhập hàng</th>
+                <td>@Model.RestockSuggestion</td>
+            </tr>
+            <tr>
+                <th>Ngày phát hành</th>
+                <td>@Model.PublishedDateText</td>
+            </tr>
+            <tr>
+                <th>Cập nhật lần cuối</th>
+                <td>@Model.LastUpdatedText</td>
+            </tr>
+        </table>
+    </div>
+
+    <div>
+        @if (Model.Quantity <= 0)
+        {
+            <div class="side-card danger">
+                <h4>Trạng thái tồn kho</h4>
+                <h3>@Model.StockStatus</h3>
+                <p>@Model.RestockSuggestion</p>
+            </div>
+        }
+        else if (Model.Quantity <= Model.MinStock)
+        {
+            <div class="side-card warning">
+                <h4>Trạng thái tồn kho</h4>
+                <h3>@Model.StockStatus</h3>
+                <p>@Model.RestockSuggestion</p>
+            </div>
+        }
+        else
+        {
+            <div class="side-card success">
+                <h4>Trạng thái tồn kho</h4>
+                <h3>@Model.StockStatus</h3>
+                <p>@Model.RestockSuggestion</p>
+            </div>
+        }
+
+        <div class="side-card info">
+            <h4>Giá trị tồn kho hiện tại</h4>
+            <h3>@Model.InventoryValueText</h3>
+            <p>Tính theo giá bán × số lượng tồn kho.</p>
+        </div>
+
+        <div class="side-card neutral">
+            <h4>Cập nhật lần cuối</h4>
+            <h3>@Model.LastUpdatedText</h3>
+            <p>Thông tin được cập nhật gần nhất vào ngày trên.</p>
+        </div>
+    </div>
+</div>
