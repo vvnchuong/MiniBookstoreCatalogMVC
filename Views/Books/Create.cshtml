@@ -1,0 +1,123 @@
+@model BookCreateViewModel
+
+@{
+    ViewData["Title"] = "Thêm Sách Mới";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Thêm Sách Mới</h2>
+        <p class="page-description">
+            Form POST — dữ liệu được bind vào <code>BookCreateViewModel</code> qua Model Binding.
+        </p>
+    </div>
+
+    <a class="btn btn-light"
+       asp-controller="Books"
+       asp-action="Index">
+        ← Quay lại danh sách
+    </a>
+</div>
+
+<div class="form-layout">
+    <form class="form-box"
+          asp-controller="Books"
+          asp-action="Create"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="All" class="validation-summary-errors"></div>
+
+        <div class="form-group">
+            <label asp-for="Title"></label>
+            <input asp-for="Title"
+                   class="form-control"
+                   placeholder="Ví dụ: Atomic Habits" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Author"></label>
+            <input asp-for="Author"
+                   class="form-control"
+                   placeholder="Ví dụ: James Clear" />
+            <span asp-validation-for="Author" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Genre"></label>
+            <input asp-for="Genre"
+                   class="form-control"
+                   placeholder="Ví dụ: Kỹ năng sống" />
+            <span asp-validation-for="Genre" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Publisher"></label>
+            <input asp-for="Publisher"
+                   class="form-control"
+                   placeholder="Ví dụ: NXB Tổng Hợp TP.HCM" />
+            <span asp-validation-for="Publisher" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Price"></label>
+            <input asp-for="Price"
+                   class="form-control"
+                   placeholder="Ví dụ: 120000" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Quantity"></label>
+            <input asp-for="Quantity"
+                   class="form-control"
+                   placeholder="Ví dụ: 20" />
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MinStock"></label>
+            <input asp-for="MinStock"
+                   class="form-control"
+                   placeholder="Ví dụ: 5" />
+            <span asp-validation-for="MinStock" class="text-danger"></span>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:8px">
+            <button class="btn" type="submit">Thêm sách</button>
+            <a class="btn btn-secondary"
+               asp-controller="Books"
+               asp-action="Index">
+                Hủy
+            </a>
+        </div>
+    </form>
+
+    <div class="form-hint-box">
+        <h4>Hướng dẫn</h4>
+        <ul>
+            <li>Tên sách và tác giả là bắt buộc.</li>
+            <li>Giá bán phải từ <strong>1.000 VND</strong> trở lên.</li>
+            <li>Số lượng tồn kho không được âm.</li>
+            <li>Mức tồn tối thiểu dùng để xác định khi nào cần nhập thêm.</li>
+            <li>Mã ISBN sẽ được tự động sinh sau khi thêm.</li>
+        </ul>
+
+        <h4 style="margin-top:20px">Ví dụ thể loại</h4>
+        <ul>
+            <li>Kỹ năng sống</li>
+            <li>Văn học nước ngoài</li>
+            <li>Văn học thiếu nhi</li>
+            <li>Công nghệ thông tin</li>
+            <li>Lịch sử</li>
+        </ul>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        console.log("Create Book form loaded");
+    </script>
+}

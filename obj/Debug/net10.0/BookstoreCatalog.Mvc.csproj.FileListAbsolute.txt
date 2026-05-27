@@ -21,7 +21,6 @@ C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0
 C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0\scopedcss\bundle\BookstoreCatalog.Mvc.styles.css
 C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0\scopedcss\projectbundle\BookstoreCatalog.Mvc.bundle.scp.css
-C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0\compressed\vxegihwpc7-{0}-ej8t1tiyj3-ej8t1tiyj3.gz
 C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0\compressed\pi9r6qk8n1-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0\compressed\71rfodhg9r-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0\compressed\tq5zu5hgwq-{0}-bqjiyaj88i-bqjiyaj88i.gz
@@ -95,3 +94,5 @@ C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0
 C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0\BookstoreCatalog.Mvc.pdb
 C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0\BookstoreCatalog.Mvc.genruntimeconfig.cache
 C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0\ref\BookstoreCatalog.Mvc.dll
+C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0\BookstoreCatalog.Mvc.sourcelink.json
+C:\Users\Lenovo\Desktop\project\.net\lab2\BookstoreCatalog.Mvc\obj\Debug\net10.0\compressed\vxegihwpc7-{0}-4i2tim1107-4i2tim1107.gz

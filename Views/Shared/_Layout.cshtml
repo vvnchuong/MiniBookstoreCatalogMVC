@@ -4,26 +4,36 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] — Bookstore Catalog</title>
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <nav class="navbar">
-        <div class="navbar-brand">
-            Bookstore Catalog
-        </div>
-        <div class="navbar-links">
-            <a href="/">Trang chủ</a>
-            <a href="/Books">Danh sách sách</a>
-            <a href="/Books/Stats">Thống kê</a>
-        </div>
-    </nav>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="brand">
+                <a asp-controller="Home" asp-action="Index">Bookstore Catalog</a>
+            </div>
 
-    <div class="container">
+            <nav class="main-nav">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <a asp-controller="Books" asp-action="Index">Books</a>
+                <a asp-controller="Books" asp-action="Stats">Stats</a>
+                <a asp-controller="Books" asp-action="Search">Search</a>
+                <a asp-controller="Books" asp-action="Create">+ Thêm sách</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
         @RenderBody()
-    </div>
+    </main>
 
-    <footer class="footer">
-        <p>Bookstore Catalog</p>
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <span>&copy; 2026 — Mini Bookstore Catalog MVC — Lab03</span>
+            <span>ASP.NET Core MVC</span>
+        </div>
     </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -1,0 +1,43 @@
+@model BookListItemViewModel
+
+<div class="book-card">
+    <div class="book-card-header">
+        <h3 class="book-title">@Model.Title</h3>
+        <span class="book-genre">@Model.Genre</span>
+    </div>
+
+    <p class="book-meta">Tác giả: @Model.Author</p>
+    <p class="book-meta">ISBN: <code>@Model.Isbn</code></p>
+
+    <p class="book-price">@Model.PriceText</p>
+
+    <div class="book-stock">
+        <span>Tồn kho: <strong>@Model.Quantity cuốn</strong></span>
+
+        @if (Model.StockStatus == "Hết hàng")
+        {
+            <span class="badge badge-danger">@Model.StockStatus</span>
+        }
+        else if (Model.StockStatus == "Cần nhập thêm")
+        {
+            <span class="badge badge-warning">@Model.StockStatus</span>
+        }
+        else if (Model.StockStatus == "Tồn kho cao")
+        {
+            <span class="badge badge-info">@Model.StockStatus</span>
+        }
+        else
+        {
+            <span class="badge badge-success">@Model.StockStatus</span>
+        }
+    </div>
+
+    <div class="card-actions">
+        <a class="btn btn-light"
+           asp-controller="Books"
+           asp-action="Detail"
+           asp-route-id="@Model.Id">
+            Xem chi tiết →
+        </a>
+    </div>
+</div>

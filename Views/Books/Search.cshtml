@@ -1,0 +1,129 @@
+@model BookSearchViewModel
+
+@{
+    ViewData["Title"] = "Tìm kiếm sách";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Tìm Kiếm Sách</h2>
+        <p class="page-description">
+            Form GET — dữ liệu tìm kiếm được truyền qua Query String.
+        </p>
+    </div>
+
+    <a class="btn btn-light"
+       asp-controller="Books"
+       asp-action="Index">
+        ← Quay lại danh sách
+    </a>
+</div>
+
+<div class="form-layout">
+    <form class="form-box"
+          asp-controller="Books"
+          asp-action="Search"
+          method="get">
+
+        <h3 style="margin-top:0">Bộ lọc tìm kiếm</h3>
+
+        <div class="form-group">
+            <label asp-for="Keyword">Từ khóa</label>
+            <input asp-for="Keyword"
+                   class="form-control"
+                   placeholder="Tên sách, tác giả, ISBN..." />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Genre">Thể loại</label>
+            <input asp-for="Genre"
+                   class="form-control"
+                   placeholder="Ví dụ: Kỹ năng sống, Lịch sử..." />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MinPrice">Giá tối thiểu (VND)</label>
+            <input asp-for="MinPrice"
+                   class="form-control"
+                   placeholder="Ví dụ: 100000" />
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:8px">
+            <button class="btn" type="submit">Tìm kiếm</button>
+            <a class="btn btn-secondary"
+               asp-controller="Books"
+               asp-action="Search">
+                Reset
+            </a>
+        </div>
+    </form>
+
+    <div>
+        <h3>Kết quả tìm kiếm</h3>
+
+        @if (!string.IsNullOrEmpty(Model.Keyword) || !string.IsNullOrEmpty(Model.Genre) || Model.MinPrice.HasValue)
+        {
+            <div class="info-box" style="margin-bottom:16px">
+                @if (!string.IsNullOrEmpty(Model.Keyword))
+                {
+                    <span>Từ khóa: <strong>@Model.Keyword</strong> &nbsp;</span>
+                }
+                @if (!string.IsNullOrEmpty(Model.Genre))
+                {
+                    <span>Thể loại: <strong>@Model.Genre</strong> &nbsp;</span>
+                }
+                @if (Model.MinPrice.HasValue)
+                {
+                    <span>Giá tối thiểu: <strong>@Model.MinPrice.Value.ToString("N0") VND</strong></span>
+                }
+            </div>
+        }
+
+        @if (Model.Books.Count == 0)
+        {
+            <div class="warning-box">
+                Không tìm thấy sách phù hợp. Vui lòng thử từ khóa khác.
+            </div>
+        }
+        else
+        {
+            <p class="page-description" style="margin-bottom:12px">
+                Tìm thấy <strong>@Model.Books.Count</strong> đầu sách.
+            </p>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Tên sách</th>
+                        <th>Tác giả</th>
+                        <th>Thể loại</th>
+                        <th>Giá bán</th>
+                        <th>Tồn kho</th>
+                        <th>Trạng thái</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Books)
+                    {
+                        <tr>
+                            <td><strong>@item.Title</strong></td>
+                            <td>@item.Author</td>
+                            <td>@item.Genre</td>
+                            <td>@item.PriceText</td>
+                            <td>@item.Quantity cuốn</td>
+                            <td>@item.StockStatus</td>
+                            <td>
+                                <a asp-controller="Books"
+                                   asp-action="Detail"
+                                   asp-route-id="@item.Id">
+                                    Xem →
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

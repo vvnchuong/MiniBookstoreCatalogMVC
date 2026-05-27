@@ -130,6 +130,57 @@ public class BookService
 
     public Book? GetById(int id) => _books.FirstOrDefault(b => b.Id == id);
 
+    public List<Book> Search(string? keyword, string? genre, decimal? minPrice)
+    {
+        var query = _books.AsEnumerable();
+
+        if (!string.IsNullOrWhiteSpace(keyword))
+        {
+            query = query.Where(b =>
+                b.Title.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                b.Author.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                b.Isbn.Contains(keyword, StringComparison.OrdinalIgnoreCase));
+        }
+
+        if (!string.IsNullOrWhiteSpace(genre))
+        {
+            query = query.Where(b =>
+                b.Genre.Contains(genre, StringComparison.OrdinalIgnoreCase));
+        }
+
+        if (minPrice.HasValue)
+        {
+            query = query.Where(b => b.Price >= minPrice.Value);
+        }
+
+        return query.ToList();
+    }
+
+    public Book Create(BookCreateViewModel model)
+    {
+        var newId = _books.Count == 0
+            ? 1
+            : _books.Max(b => b.Id) + 1;
+
+        var book = new Book
+        {
+            Id = newId,
+            Isbn = $"978-604-NEW-{newId:000}",
+            Title = model.Title,
+            Author = model.Author,
+            Genre = model.Genre,
+            Publisher = model.Publisher,
+            Price = model.Price,
+            Quantity = model.Quantity,
+            MinStock = model.MinStock,
+            PublishedDate = DateTime.Now,
+            LastUpdatedAt = DateTime.Now
+        };
+
+        _books.Add(book);
+        return book;
+    }
+
     public BookStatsViewModel GetStats()
     {
         return new BookStatsViewModel
