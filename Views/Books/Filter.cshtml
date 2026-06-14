@@ -1,0 +1,75 @@
+@model BookFilterViewModel
+@{ ViewData["Title"] = "Lọc sách"; }
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Lọc Sách</h2>
+    </div>
+    <a asp-controller="Books" asp-action="Index" class="btn btn-light">← Danh sách</a>
+</div>
+
+<div class="form-layout">
+    <form class="form-box" asp-controller="Books" asp-action="Filter" method="get">
+        <h3 style="margin-top:0">Bộ lọc</h3>
+
+        <div class="form-group">
+            <label>Thể loại</label>
+            <select name="genreId" class="form-control">
+                <option value="">-- Tất cả thể loại --</option>
+                @foreach (var g in Model.Genres)
+                {
+                    <option value="@g.Id" selected="@(Model.GenreId == g.Id)">
+                        @g.Name (@g.BookCount đầu sách)
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Giá tối thiểu (VND)</label>
+            <input name="minPrice" class="form-control" value="@Model.MinPrice" placeholder="Ví dụ: 80000" />
+        </div>
+
+        <div class="form-group">
+            <label>Giá tối đa (VND)</label>
+            <input name="maxPrice" class="form-control" value="@Model.MaxPrice" placeholder="Ví dụ: 250000" />
+        </div>
+
+        <div style="display:flex;gap:10px">
+            <button class="btn" type="submit">Lọc</button>
+            <a class="btn btn-secondary" asp-controller="Books" asp-action="Filter">Reset</a>
+        </div>
+    </form>
+
+    <div>
+        <p class="page-description" style="margin-bottom:12px">
+            Tìm thấy <strong>@Model.Books.Count</strong> đầu sách.
+        </p>
+
+        @if (Model.Books.Count == 0)
+        {
+            <div class="warning-box">Không tìm thấy sách phù hợp.</div>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr><th>Mã sách</th><th>Tên sách</th><th>Thể loại</th><th>Giá</th><th>Tồn kho</th><th>Trạng thái</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in Model.Books)
+                    {
+                        <tr>
+                            <td><code>@b.BookCode</code></td>
+                            <td><strong>@b.Title</strong></td>
+                            <td>@b.GenreName</td>
+                            <td>@b.PriceText</td>
+                            <td>@b.Stock cuốn</td>
+                            <td><span class="@b.StockStatusClass">@b.StockStatus</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

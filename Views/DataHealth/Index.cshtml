@@ -1,0 +1,32 @@
+@model DataHealthViewModel
+@{ ViewData["Title"] = "Data Health"; }
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Data Health</h2>
+    </div>
+</div>
+
+<div class="health-grid">
+    <div class="health-card">
+        <h4>Options Pattern</h4>
+        <table class="table table-sm">
+            <tr><th>AppName</th><td>@Model.AppName</td></tr>
+            <tr><th>SupportEmail</th><td>@Model.SupportEmail</td></tr>
+            <tr><th>EnableSeedData</th><td>@Model.SeedDataEnabled</td></tr>
+            <tr><th>LowStockThreshold</th><td><strong>@Model.LowStockThreshold cuốn</strong></td></tr>
+        </table>
+    </div>
+
+    <div class="health-card">
+        <h4>Seed Data</h4>
+        <table class="table table-sm">
+            <tr><th>Genres</th><td>@Model.TotalGenres thể loại</td></tr>
+            <tr><th>Books</th><td>@Model.TotalBooks đầu sách</td></tr>
+            <tr><th>Sales</th><td>@Model.TotalSales giao dịch</td></tr>
+            <tr><th>Hết hàng</th><td>@Model.OutOfStockCount đầu sách</td></tr>
+            <tr><th>Cần nhập thêm</th><td>@Model.LowStockCount đầu sách (≤ @Model.LowStockThreshold cuốn)</td></tr>
+        </table>
+    </div>
+
+</div>

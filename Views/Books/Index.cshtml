@@ -1,54 +1,50 @@
 @model List<BookListItemViewModel>
-
-@{
-    ViewData["Title"] = "Book Catalog";
-    var totalItems = Model.Count;
-}
+@{ ViewData["Title"] = "Danh sách sách"; }
 
 <div class="page-header">
     <div>
-        <h2 class="page-title">Book Catalog</h2>
-        <p class="page-description">
-            Danh sách <strong>@totalItems</strong> đầu sách trong kho.
-            Giao diện được render bằng Partial View <code>_BookCard</code>.
-        </p>
+        <h2 class="page-title">Danh Sách Sách</h2>
     </div>
-
     <div class="header-actions">
-        <a class="btn btn-secondary"
-           asp-controller="Books"
-           asp-action="Search">
-            Tìm kiếm
-        </a>
-        <a class="btn"
-           asp-controller="Books"
-           asp-action="Create">
-            + Thêm sách
-        </a>
+        <a asp-controller="Books" asp-action="Filter" class="btn btn-secondary">Lọc nâng cao</a>
+        <a asp-controller="Sales" asp-action="Create" class="btn">Bán sách</a>
     </div>
 </div>
 
 @if (TempData["SuccessMessage"] != null)
 {
-    <div class="success-box">
-        @TempData["SuccessMessage"]
-    </div>
+    <div class="success-box">✅ @TempData["SuccessMessage"]</div>
 }
 
-<div class="info-box">
-    <strong>Tổng số đầu sách:</strong> @totalItems
-</div>
-
-@if (Model.Count == 0)
-{
-    <p>Chưa có sách nào trong kho.</p>
-}
-else
-{
-    <div class="book-grid">
-        @foreach (var item in Model)
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mã sách</th>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Thể loại</th>
+            <th>Giá bán</th>
+            <th>Tồn kho</th>
+            <th>Trạng thái</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
         {
-            <partial name="_BookCard" model="item" />
+            <tr>
+                <td><code>@b.BookCode</code></td>
+                <td><strong>@b.Title</strong></td>
+                <td>@b.Author</td>
+                <td>@b.GenreName</td>
+                <td>@b.PriceText</td>
+                <td>@b.Stock cuốn</td>
+                <td><span class="@b.StockStatusClass">@b.StockStatus</span></td>
+                <td>
+                    <a asp-controller="Books" asp-action="Detail" asp-route-id="@b.Id"
+                       class="btn btn-sm btn-light">Xem</a>
+                </td>
+            </tr>
         }
-    </div>
-}
+    </tbody>
+</table>

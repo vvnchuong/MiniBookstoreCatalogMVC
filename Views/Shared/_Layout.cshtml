@@ -3,22 +3,23 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] — Bookstore Catalog</title>
+    <title>@ViewData["Title"] — Bookstore Lab04</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
     <header class="site-header">
         <div class="container header-content">
             <div class="brand">
-                <a asp-controller="Home" asp-action="Index">Bookstore Catalog</a>
+                <a asp-controller="Home" asp-action="Index">Bookstore</a>
             </div>
-
             <nav class="main-nav">
                 <a asp-controller="Home" asp-action="Index">Home</a>
                 <a asp-controller="Books" asp-action="Index">Books</a>
-                <a asp-controller="Books" asp-action="Stats">Stats</a>
-                <a asp-controller="Books" asp-action="Search">Search</a>
-                <a asp-controller="Books" asp-action="Create">+ Thêm sách</a>
+                <a asp-controller="Genres" asp-action="Index">Genres</a>
+                <a asp-controller="Books" asp-action="Filter">Filter</a>
+                <a asp-controller="Sales" asp-action="Index">Sales</a>
+                <a asp-controller="Sales" asp-action="Create">+ Bán sách</a>
+                <a asp-controller="DataHealth" asp-action="Index">Health</a>
             </nav>
         </div>
     </header>
@@ -29,11 +30,9 @@
 
     <footer class="site-footer">
         <div class="container footer-content">
-            <span>&copy; 2026 — Mini Bookstore Catalog MVC — Lab03</span>
+            <span>&copy; 2026 — Bookstore Catalog</span>
             <span>ASP.NET Core MVC</span>
         </div>
     </footer>
-
-    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

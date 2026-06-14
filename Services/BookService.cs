@@ -1,199 +1,114 @@
+using Microsoft.Extensions.Options;
 using BookstoreCatalog.Mvc.Models;
+using BookstoreCatalog.Mvc.Repositories;
+using BookstoreCatalog.Mvc.Options;
 using BookstoreCatalog.Mvc.ViewModels;
 
 namespace BookstoreCatalog.Mvc.Services;
 
-public class BookService
+public interface IBookService
 {
-    private readonly List<Book> _books;
+    Task<List<BookListItemViewModel>> GetBookListAsync();
+    Task<BookDetailViewModel?> GetBookDetailAsync(int id);
+    Task<BookFilterViewModel> FilterBooksAsync(int? genreId, decimal? minPrice, decimal? maxPrice);
+}
 
-    public BookService()
+public class BookService : IBookService
+{
+    private readonly IBookRepository _bookRepo;
+    private readonly IGenreRepository _genreRepo;
+    private readonly AppSettings _settings;
+
+    public BookService(
+        IBookRepository bookRepo,
+        IGenreRepository genreRepo,
+        IOptions<AppSettings> options)
     {
-        _books = new List<Book>
+        _bookRepo = bookRepo;
+        _genreRepo = genreRepo;
+        _settings = options.Value;
+    }
+
+    public async Task<List<BookListItemViewModel>> GetBookListAsync()
+    {
+        var books = await _bookRepo.GetAllReadOnlyAsync();
+        return books.Select(b => MapToListItem(b)).ToList();
+    }
+
+    public async Task<BookDetailViewModel?> GetBookDetailAsync(int id)
+    {
+        var book = await _bookRepo.GetByIdAsync(id);
+        if (book == null) return null;
+
+        return new BookDetailViewModel
         {
-            new Book
-            {
-                Id = 1,
-                Isbn = "978-604-01-0001-1",
-                Title = "Đắc Nhân Tâm",
-                Author = "Dale Carnegie",
-                Genre = "Kỹ năng sống",
-                Publisher = "NXB Tổng Hợp TP.HCM",
-                Price = 86000,
-                Quantity = 45,
-                MinStock = 10,
-                PublishedDate = new DateTime(2020, 3, 15),
-                LastUpdatedAt = new DateTime(2025, 1, 10, 9, 30, 0)
-            },
-            new Book
-            {
-                Id = 2,
-                Isbn = "978-604-01-0002-2",
-                Title = "Nhà Giả Kim",
-                Author = "Paulo Coelho",
-                Genre = "Văn học nước ngoài",
-                Publisher = "NXB Hội Nhà Văn",
-                Price = 79000,
-                Quantity = 8,
-                MinStock = 10,
-                PublishedDate = new DateTime(2019, 6, 1),
-                LastUpdatedAt = new DateTime(2025, 1, 12, 14, 0, 0)
-            },
-            new Book
-            {
-                Id = 3,
-                Isbn = "978-604-01-0003-3",
-                Title = "Tôi Tài Giỏi, Bạn Cũng Thế!",
-                Author = "Adam Khoo",
-                Genre = "Kỹ năng sống",
-                Publisher = "NXB Phụ Nữ",
-                Price = 118000,
-                Quantity = 0,
-                MinStock = 5,
-                PublishedDate = new DateTime(2018, 9, 20),
-                LastUpdatedAt = new DateTime(2025, 1, 8, 10, 0, 0)
-            },
-            new Book
-            {
-                Id = 4,
-                Isbn = "978-604-01-0004-4",
-                Title = "Harry Potter và Hòn Đá Phù Thủy",
-                Author = "J.K. Rowling",
-                Genre = "Văn học thiếu nhi",
-                Publisher = "NXB Trẻ",
-                Price = 145000,
-                Quantity = 32,
-                MinStock = 8,
-                PublishedDate = new DateTime(2017, 1, 5),
-                LastUpdatedAt = new DateTime(2025, 1, 15, 8, 45, 0)
-            },
-            new Book
-            {
-                Id = 5,
-                Isbn = "978-604-01-0005-5",
-                Title = "Clean Code",
-                Author = "Robert C. Martin",
-                Genre = "Công nghệ thông tin",
-                Publisher = "NXB Khoa Học Kỹ Thuật",
-                Price = 230000,
-                Quantity = 3,
-                MinStock = 5,
-                PublishedDate = new DateTime(2021, 4, 10),
-                LastUpdatedAt = new DateTime(2025, 1, 14, 16, 30, 0)
-            },
-            new Book
-            {
-                Id = 6,
-                Isbn = "978-604-01-0006-6",
-                Title = "Sapiens: Lược Sử Loài Người",
-                Author = "Yuval Noah Harari",
-                Genre = "Lịch sử",
-                Publisher = "NXB Tri Thức",
-                Price = 189000,
-                Quantity = 17,
-                MinStock = 6,
-                PublishedDate = new DateTime(2019, 11, 22),
-                LastUpdatedAt = new DateTime(2025, 1, 11, 11, 0, 0)
-            },
-            new Book
-            {
-                Id = 7,
-                Isbn = "978-604-01-0007-7",
-                Title = "Dám Nghĩ Lớn",
-                Author = "David J. Schwartz",
-                Genre = "Kỹ năng sống",
-                Publisher = "NXB Lao Động",
-                Price = 95000,
-                Quantity = 0,
-                MinStock = 5,
-                PublishedDate = new DateTime(2020, 7, 3),
-                LastUpdatedAt = new DateTime(2025, 1, 9, 13, 15, 0)
-            },
-            new Book
-            {
-                Id = 8,
-                Isbn = "978-604-01-0008-8",
-                Title = "Design Patterns",
-                Author = "Gang of Four",
-                Genre = "Công nghệ thông tin",
-                Publisher = "NXB Khoa Học Kỹ Thuật",
-                Price = 275000,
-                Quantity = 12,
-                MinStock = 4,
-                PublishedDate = new DateTime(2022, 2, 14),
-                LastUpdatedAt = new DateTime(2025, 1, 13, 9, 0, 0)
-            }
+            Id = book.Id,
+            BookCode = book.BookCode,
+            Isbn = book.Isbn,
+            Title = book.Title,
+            Author = book.Author,
+            Publisher = book.Publisher,
+            GenreName = book.Genre?.Name ?? "N/A",
+            Price = book.Price,
+            Stock = book.Stock,
+            MinStock = book.MinStock,
+            PublishedDate = book.PublishedDate,
+            LastUpdatedAt = book.LastUpdatedAt,
+            StockStatus = GetStockStatus(book.Stock, book.MinStock)
         };
     }
 
-    public List<Book> GetAll() => _books;
-
-    public Book? GetById(int id) => _books.FirstOrDefault(b => b.Id == id);
-
-    public List<Book> Search(string? keyword, string? genre, decimal? minPrice)
+    // Feature 2: lọc theo Relationship + khoảng giá, dùng AsNoTracking
+    public async Task<BookFilterViewModel> FilterBooksAsync(int? genreId, decimal? minPrice, decimal? maxPrice)
     {
-        var query = _books.AsEnumerable();
+        var books = await _bookRepo.FilterAsync(genreId, minPrice, maxPrice);
+        var genres = await _genreRepo.GetAllWithBooksReadOnlyAsync();
 
-        if (!string.IsNullOrWhiteSpace(keyword))
+        return new BookFilterViewModel
         {
-            query = query.Where(b =>
-                b.Title.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
-                b.Author.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
-                b.Isbn.Contains(keyword, StringComparison.OrdinalIgnoreCase));
-        }
-
-        if (!string.IsNullOrWhiteSpace(genre))
-        {
-            query = query.Where(b =>
-                b.Genre.Contains(genre, StringComparison.OrdinalIgnoreCase));
-        }
-
-        if (minPrice.HasValue)
-        {
-            query = query.Where(b => b.Price >= minPrice.Value);
-        }
-
-        return query.ToList();
-    }
-
-    public Book Create(BookCreateViewModel model)
-    {
-        var newId = _books.Count == 0
-            ? 1
-            : _books.Max(b => b.Id) + 1;
-
-        var book = new Book
-        {
-            Id = newId,
-            Isbn = $"978-604-NEW-{newId:000}",
-            Title = model.Title,
-            Author = model.Author,
-            Genre = model.Genre,
-            Publisher = model.Publisher,
-            Price = model.Price,
-            Quantity = model.Quantity,
-            MinStock = model.MinStock,
-            PublishedDate = DateTime.Now,
-            LastUpdatedAt = DateTime.Now
-        };
-
-        _books.Add(book);
-        return book;
-    }
-
-    public BookStatsViewModel GetStats()
-    {
-        return new BookStatsViewModel
-        {
-            TotalBooks = _books.Count,
-            TotalQuantity = _books.Sum(b => b.Quantity),
-            TotalInventoryValue = _books.Sum(b => b.Price * b.Quantity),
-            OutOfStockCount = _books.Count(b => b.Quantity <= 0),
-            NeedReorderCount = _books.Count(b => b.Quantity > 0 && b.Quantity <= b.MinStock),
-            HighStockCount = _books.Count(b => b.Quantity >= 30),
-            BooksByGenre = _books
-                .GroupBy(b => b.Genre)
-                .ToDictionary(g => g.Key, g => g.Count())
+            GenreId = genreId,
+            MinPrice = minPrice,
+            MaxPrice = maxPrice,
+            Books = books.Select(b => MapToListItem(b)).ToList(),
+            Genres = genres.Select(g => new GenreListItemViewModel
+            {
+                Id = g.Id,
+                Name = g.Name,
+                BookCount = g.Books.Count
+            }).ToList()
         };
     }
+
+    // Feature 1: LowStockThreshold đọc từ Options — không hardcode
+    private string GetStockStatus(int stock, int minStock)
+    {
+        if (stock <= 0) return "Hết hàng";
+        if (stock <= _settings.LowStockThreshold) return "Cần nhập thêm";
+        if (stock <= minStock) return "Tồn kho thấp";
+        if (stock >= 30) return "Tồn kho cao";
+        return "Còn hàng";
+    }
+
+    private string GetStockStatusClass(int stock, int minStock)
+    {
+        if (stock <= 0) return "badge badge-danger";
+        if (stock <= _settings.LowStockThreshold) return "badge badge-warning";
+        if (stock <= minStock) return "badge badge-warning";
+        if (stock >= 30) return "badge badge-info";
+        return "badge badge-success";
+    }
+
+    private BookListItemViewModel MapToListItem(Book b) => new()
+    {
+        Id = b.Id,
+        BookCode = b.BookCode,
+        Title = b.Title,
+        Author = b.Author,
+        GenreName = b.Genre?.Name ?? "N/A",
+        Price = b.Price,
+        Stock = b.Stock,
+        MinStock = b.MinStock,
+        StockStatus = GetStockStatus(b.Stock, b.MinStock),
+        StockStatusClass = GetStockStatusClass(b.Stock, b.MinStock)
+    };
 }
