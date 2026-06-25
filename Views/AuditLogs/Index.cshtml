@@ -1,0 +1,30 @@
+@model List<(string Time, string Level, string Message)>
+@{ ViewData["Title"] = "Audit Logs"; }
+
+<div class="page-header">
+    <h2 class="page-title">📋 Audit Logs</h2>
+    <p class="page-description">50 log gần nhất từ file logs/bookstore-*.txt</p>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="warning-box">Chưa có log nào. Thực hiện các thao tác Create/Edit/Delete để tạo log.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Thời gian</th><th>Level</th><th>Message</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var log in Model)
+            {
+                <tr style="color: @(log.Level == "Warning" ? "#b45309" : log.Level == "Error" ? "#dc2626" : "inherit")">
+                    <td><code>@log.Time</code></td>
+                    <td>@log.Level</td>
+                    <td>@log.Message</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

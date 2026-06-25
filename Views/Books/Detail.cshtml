@@ -22,8 +22,8 @@
             <tr><th>Tồn kho</th><td>@Model.Stock cuốn</td></tr>
             <tr><th>Mức tồn tối thiểu</th><td>@Model.MinStock cuốn</td></tr>
             <tr><th>Trạng thái</th><td>@Model.StockStatus</td></tr>
-            <tr><th>Ngày phát hành</th><td>@Model.PublishedDateText</td></tr>
-            <tr><th>Cập nhật lần cuối</th><td>@Model.LastUpdatedText</td></tr>
+            <tr><th>Ngày phát hành</th><td>@Model.PublishedDate.ToString("dd/MM/yyyy")</td></tr>
+            <tr><th>Cập nhật lần cuối</th><td>@Model.UpdatedAtText</td></tr>
         </table>
     </div>
 
@@ -55,7 +55,7 @@
 
         <div class="side-card info">
             <h4>Cập nhật lần cuối</h4>
-            <h3>@Model.LastUpdatedText</h3>
+            <h3>@Model.UpdatedAtText</h3>
         </div>
     </div>
 </div>

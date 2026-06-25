@@ -1,0 +1,50 @@
+@model List<BookTrashItemViewModel>
+@{ ViewData["Title"] = "Trash — Sách đã xóa"; }
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Thùng rác — Sách Đã Xóa</h2>
+    </div>
+    <a asp-action="Index" class="btn btn-light">← Danh sách</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="success-box">@TempData["SuccessMessage"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="info-box">Trash trống. Không có sách nào bị xóa.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Mã sách</th>
+                <th>Tên sách</th>
+                <th>Tác giả</th>
+                <th>Ngày xóa</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td><code>@b.BookCode</code></td>
+                    <td>@b.Title</td>
+                    <td>@b.Author</td>
+                    <td>@b.DeletedAtText</td>
+                    <td>
+                        <form asp-action="Restore" asp-route-id="@b.Id" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-secondary" type="submit">Khôi phục</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

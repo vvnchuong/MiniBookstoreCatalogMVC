@@ -1,0 +1,92 @@
+@model BookEditViewModel
+@{ ViewData["Title"] = "Sửa sách"; }
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Sửa Sách</h2>
+    </div>
+    <a asp-action="Index" class="btn btn-light">← Danh sách</a>
+</div>
+
+<div class="form-layout">
+    <form class="form-box" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+
+        <!-- Hidden fields bắt buộc cho concurrency -->
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="RowVersion" />
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="form-group">
+            <label asp-for="BookCode"></label>
+            <input asp-for="BookCode" class="form-control" />
+            <span asp-validation-for="BookCode" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Title"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Author"></label>
+            <input asp-for="Author" class="form-control" />
+            <span asp-validation-for="Author" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Publisher"></label>
+            <input asp-for="Publisher" class="form-control" />
+            <span asp-validation-for="Publisher" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="GenreId"></label>
+            <select asp-for="GenreId" class="form-control">
+                @foreach (var g in Model.Genres)
+                {
+                    <option value="@g.Id" selected="@(Model.GenreId == g.Id)">@g.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Price"></label>
+            <input asp-for="Price" class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Stock"></label>
+            <input asp-for="Stock" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MinStock"></label>
+            <input asp-for="MinStock" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div style="display:flex;gap:10px">
+            <button class="btn" type="submit">Lưu thay đổi</button>
+            <a class="btn btn-secondary" asp-action="Index">Hủy</a>
+        </div>
+    </form>
+
+    @* <div class="form-hint-box">
+        <h4>Concurrency Protection</h4>
+        <p>RowVersion được gửi ngầm trong form. Nếu người khác đã sửa sách này trước bạn, hệ thống sẽ báo lỗi và yêu cầu tải lại trang.</p>
+        <h4 style="margin-top:16px">Test Concurrency</h4>
+        <ol style="padding-left:18px;line-height:2;font-size:0.88rem">
+            <li>Mở trang Edit này ở 2 tab</li>
+            <li>Tab A: sửa giá → Lưu</li>
+            <li>Tab B: sửa tên → Lưu → báo conflict</li>
+        </ol>
+    </div> *@
+</div>

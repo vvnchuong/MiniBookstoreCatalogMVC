@@ -1,0 +1,68 @@
+@model BookSearchViewModel
+@{ ViewData["Title"] = "Tìm kiếm sách"; }
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Tìm Kiếm Sách</h2>
+    </div>
+    <a asp-action="Index" class="btn btn-light">← Danh sách</a>
+</div>
+
+<div class="form-layout">
+    <form class="form-box" asp-action="Search" method="get">
+        <h3 style="margin-top:0">Bộ lọc</h3>
+
+        <div class="form-group">
+            <label>Từ khóa</label>
+            <input name="keyword" class="form-control" value="@Model.Keyword"
+                   placeholder="Tên sách, tác giả, mã sách..." />
+        </div>
+
+        <div class="form-group">
+            <label>Tình trạng tồn kho</label>
+            <select name="stockStatus" class="form-control">
+                <option value="">-- Tất cả --</option>
+                <option value="out" selected="@(Model.StockStatus == "out")">Hết hàng</option>
+                <option value="low" selected="@(Model.StockStatus == "low")">Cần nhập thêm</option>
+                <option value="ok" selected="@(Model.StockStatus == "ok")">Còn hàng</option>
+            </select>
+        </div>
+
+        <div style="display:flex;gap:10px">
+            <button class="btn" type="submit">Tìm</button>
+            <a class="btn btn-secondary" asp-action="Search">Reset</a>
+        </div>
+    </form>
+
+    <div>
+        <p class="page-description" style="margin-bottom:12px">
+            Tìm thấy <strong>@Model.Books.Count</strong> kết quả.
+        </p>
+
+        @if (!Model.Books.Any() && (Model.Keyword != null || Model.StockStatus != null))
+        {
+            <div class="warning-box">Không tìm thấy sách phù hợp với điều kiện tìm kiếm.</div>
+        }
+        else if (Model.Books.Any())
+        {
+            <table class="table">
+                <thead>
+                    <tr><th>Mã</th><th>Tên sách</th><th>Tác giả</th><th>Giá</th><th>Tồn kho</th><th>Trạng thái</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in Model.Books)
+                    {
+                        <tr>
+                            <td><code>@b.BookCode</code></td>
+                            <td><a asp-action="Detail" asp-route-id="@b.Id">@b.Title</a></td>
+                            <td>@b.Author</td>
+                            <td>@b.PriceText</td>
+                            <td>@b.Stock cuốn</td>
+                            <td><span class="@b.StockStatusClass">@b.StockStatus</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

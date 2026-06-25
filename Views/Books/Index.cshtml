@@ -6,27 +6,23 @@
         <h2 class="page-title">Danh Sách Sách</h2>
     </div>
     <div class="header-actions">
-        <a asp-controller="Books" asp-action="Filter" class="btn btn-secondary">Lọc nâng cao</a>
-        <a asp-controller="Sales" asp-action="Create" class="btn">Bán sách</a>
+        <a asp-action="Search" class="btn btn-secondary">Tìm kiếm</a>
+        <a asp-action="Trash" class="btn btn-secondary">Trash</a>
+        <a asp-action="Create" class="btn">+ Thêm sách</a>
     </div>
 </div>
 
 @if (TempData["SuccessMessage"] != null)
 {
-    <div class="success-box">✅ @TempData["SuccessMessage"]</div>
+    <div class="success-box">@TempData["SuccessMessage"]</div>
 }
 
 <table class="table">
     <thead>
         <tr>
-            <th>Mã sách</th>
-            <th>Tên sách</th>
-            <th>Tác giả</th>
-            <th>Thể loại</th>
-            <th>Giá bán</th>
-            <th>Tồn kho</th>
-            <th>Trạng thái</th>
-            <th></th>
+            <th>Mã sách</th><th>Tên sách</th><th>Tác giả</th>
+            <th>Thể loại</th><th>Giá</th><th>Tồn kho</th>
+            <th>Trạng thái</th><th>Ngày tạo</th><th></th>
         </tr>
     </thead>
     <tbody>
@@ -40,9 +36,12 @@
                 <td>@b.PriceText</td>
                 <td>@b.Stock cuốn</td>
                 <td><span class="@b.StockStatusClass">@b.StockStatus</span></td>
+                <td>@b.CreatedAt.ToString("dd/MM/yyyy")</td>
                 <td>
-                    <a asp-controller="Books" asp-action="Detail" asp-route-id="@b.Id"
-                       class="btn btn-sm btn-light">Xem</a>
+                    <a asp-action="Detail" asp-route-id="@b.Id" class="btn btn-sm btn-light">Chi tiết</a>
+                    <a asp-action="Edit" asp-route-id="@b.Id" class="btn btn-sm btn-secondary">Sửa</a>
+                    <a asp-action="AdjustStock" asp-route-id="@b.Id" class="btn btn-sm btn-light">±Kho</a>
+                    <a asp-action="Delete" asp-route-id="@b.Id" class="btn btn-sm btn-danger">Xóa</a>
                 </td>
             </tr>
         }

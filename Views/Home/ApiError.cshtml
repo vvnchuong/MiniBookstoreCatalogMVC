@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "API Error Demo";
+}
+
+<div class="page-header">
+    <h2 class="page-title">⚡ API Error - ProblemDetails 404</h2>
+    <p class="page-description">Gọi <code>/api/books/9999</code> — id không tồn tại</p>
+</div>
+
+<div id="api-result">Đang gọi API...</div>
+
+<script>
+fetch('/api/books/9999')
+    .then(r => r.json())
+    .then(data => {
+        document.getElementById('api-result').innerHTML = `
+            <div class="form-box" style="max-width:600px">
+                <h4 style="color:#dc2626;margin-bottom:16px">HTTP 404 — ${data.title}</h4>
+                <table class="table table-bordered">
+                    <tr><th>type</th><td>${data.type}</td></tr>
+                    <tr><th>title</th><td>${data.title}</td></tr>
+                    <tr><th>status</th><td>${data.status}</td></tr>
+                    <tr><th>detail</th><td>${data.detail}</td></tr>
+                    <tr><th>instance</th><td>${data.instance}</td></tr>
+                    <tr><th>errorCode</th><td>${data.errorCode ?? 'N/A'}</td></tr>
+                    <tr><th>traceId</th><td><code>${data.traceId}</code></td></tr>
+                </table>
+            </div>`;
+    });
+</script>

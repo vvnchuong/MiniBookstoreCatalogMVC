@@ -1,0 +1,49 @@
+@model BookAdjustStockViewModel
+@{ ViewData["Title"] = "Điều chỉnh tồn kho"; }
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Điều Chỉnh Tồn Kho</h2>
+    </div>
+    <a asp-action="Index" class="btn btn-light">← Danh sách</a>
+</div>
+
+<div class="form-layout">
+    <form class="form-box" asp-action="AdjustStock" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="RowVersion" />
+        <input type="hidden" asp-for="Title" />
+        <input type="hidden" asp-for="BookCode" />
+        <input type="hidden" asp-for="CurrentStock" />
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="info-box" style="margin-bottom:20px">
+            <strong>Sách:</strong> [@Model.BookCode] @Model.Title<br />
+            <strong>Tồn kho hiện tại:</strong> @Model.CurrentStock cuốn
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Adjustment"></label>
+            <input asp-for="Adjustment" class="form-control" type="number" placeholder="Ví dụ: +5 hoặc -2" />
+            <span asp-validation-for="Adjustment" class="text-danger"></span>
+            <small style="color:#64748b">Số dương = nhập thêm, số âm = xuất bớt</small>
+        </div>
+
+        <div style="display:flex;gap:10px">
+            <button class="btn" type="submit">Xác nhận điều chỉnh</button>
+            <a class="btn btn-secondary" asp-action="Index">Hủy</a>
+        </div>
+    </form>
+
+    @* <div class="form-hint-box">
+        <h4>RowVersion Protection</h4>
+        <p>Nếu người khác vừa điều chỉnh tồn kho cùng sách này, hệ thống sẽ phát hiện conflict và yêu cầu tải lại.</p>
+        <h4 style="margin-top:16px">Quy tắc</h4>
+        <ul style="padding-left:18px;font-size:0.88rem;line-height:1.8">
+            <li>Tồn kho sau điều chỉnh không được âm</li>
+            <li>Chỉ có thể thay đổi số lượng, không sửa thông tin khác</li>
+        </ul>
+    </div> *@
+</div>

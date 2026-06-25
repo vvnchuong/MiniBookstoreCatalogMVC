@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Lenovo\\Desktop\\project\\.net\\lab4\\BookstoreCatalog.Mvc\\BookstoreCatalog.Mvc.csproj": {}
+    "C:\\Users\\Lenovo\\Desktop\\project\\.net\\lab5\\BookstoreCatalog.Mvc\\BookstoreCatalog.Mvc.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Lenovo\\Desktop\\project\\.net\\lab4\\BookstoreCatalog.Mvc\\BookstoreCatalog.Mvc.csproj": {
+    "C:\\Users\\Lenovo\\Desktop\\project\\.net\\lab5\\BookstoreCatalog.Mvc\\BookstoreCatalog.Mvc.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Lenovo\\Desktop\\project\\.net\\lab4\\BookstoreCatalog.Mvc\\BookstoreCatalog.Mvc.csproj",
+        "projectUniqueName": "C:\\Users\\Lenovo\\Desktop\\project\\.net\\lab5\\BookstoreCatalog.Mvc\\BookstoreCatalog.Mvc.csproj",
         "projectName": "BookstoreCatalog.Mvc",
-        "projectPath": "C:\\Users\\Lenovo\\Desktop\\project\\.net\\lab4\\BookstoreCatalog.Mvc\\BookstoreCatalog.Mvc.csproj",
+        "projectPath": "C:\\Users\\Lenovo\\Desktop\\project\\.net\\lab5\\BookstoreCatalog.Mvc\\BookstoreCatalog.Mvc.csproj",
         "packagesPath": "C:\\Users\\Lenovo\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Lenovo\\Desktop\\project\\.net\\lab4\\BookstoreCatalog.Mvc\\obj\\",
+        "outputPath": "C:\\Users\\Lenovo\\Desktop\\project\\.net\\lab5\\BookstoreCatalog.Mvc\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -57,6 +57,18 @@
             "Microsoft.EntityFrameworkCore.Sqlite": {
               "target": "Package",
               "version": "[10.0.9, )"
+            },
+            "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.9, )"
+            },
+            "Serilog.AspNetCore": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "Serilog.Sinks.File": {
+              "target": "Package",
+              "version": "[7.0.0, )"
             }
           },
           "imports": [

@@ -79,7 +79,7 @@ public class SaleService : ISaleService
             await _context.SaleItems.AddAsync(saleItem);
 
             book.Stock -= model.Quantity;
-            book.LastUpdatedAt = DateTime.Now;
+            book.UpdatedAt = DateTime.Now;
 
             await _context.SaveChangesAsync();
 

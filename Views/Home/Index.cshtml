@@ -1,39 +1,70 @@
-@{
-    ViewData["Title"] = "Trang chủ";
-}
+@model DashboardViewModel
+@{ ViewData["Title"] = "Dashboard"; }
 
-<div class="hero">
-    <h1 class="hero-title">Bookstore Catalog</h1>
-    <p class="hero-description">
-        Hệ thống quản lý tồn kho sách dành cho các cửa hàng sách nhỏ.
-        Nhân viên có thể tra cứu nhanh tình trạng sách, xem chi tiết từng đầu sách
-        và theo dõi tổng quan kho hàng.
-    </p>
-    <div class="hero-actions">
-        <a class="btn btn-primary" href="/Books">Xem danh sách sách</a>
-        <a class="btn btn-secondary" href="/Books/Stats">Xem thống kê kho</a>
+<div class="hero" style="padding:36px;margin-bottom:28px">
+    <div class="hero-icon"></div>
+    <h1 class="hero-title">Bookstore Admin Dashboard</h1>
+    <p class="hero-description">Tổng quan hệ thống quản lý sách</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">@Model.TotalBooks</div>
+        <div class="stat-label">Tổng đầu sách (kể cả đã xóa)</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">@Model.ActiveBooks</div>
+        <div class="stat-label">Đang hoạt động</div>
+    </div>
+    <div class="stat-card" style="border-top-color:#ef4444">
+        <div class="stat-number">@Model.DeletedBooks</div>
+        <div class="stat-label">Đã xóa mềm (Trash)</div>
+    </div>
+    <div class="stat-card" style="border-top-color:#f59e0b">
+        <div class="stat-number">@Model.LowStockBooks</div>
+        <div class="stat-label">Cần nhập thêm</div>
+    </div>
+    <div class="stat-card" style="border-top-color:#ef4444">
+        <div class="stat-number">@Model.OutOfStockBooks</div>
+        <div class="stat-label">Hết hàng</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">@Model.TotalSales</div>
+        <div class="stat-label">Tổng giao dịch bán</div>
+    </div>
+    <div class="stat-card" style="border-top-color:#22c55e">
+        <div class="stat-number">@Model.TodaySales</div>
+        <div class="stat-label">Giao dịch hôm nay</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">@Model.TotalGenres</div>
+        <div class="stat-label">Thể loại</div>
     </div>
 </div>
 
-<div class="feature-grid">
+<div class="feature-grid" style="margin-top:28px">
     <div class="feature-card">
-        <div class="feature-icon">📋</div>
-        <h3>Danh sách đầu sách</h3>
-        <p>Xem toàn bộ sách trong kho với thông tin mã ISBN, thể loại, giá bán và tình trạng tồn kho.</p>
-        <a href="/Books" class="btn btn-light">Xem ngay →</a>
+        <div class="feature-icon"></div>
+        <h3>Quản lý sách (CRUD)</h3>
+        <p>Thêm, sửa, xóa mềm và khôi phục sách. Có validation và concurrency protection.</p>
+        <a asp-controller="Books" asp-action="Index" class="btn btn-light">Xem danh sách →</a>
     </div>
-
     <div class="feature-card">
-        <div class="feature-icon">🔍</div>
-        <h3>Chi tiết từng cuốn</h3>
-        <p>Xem đầy đủ thông tin của một cuốn sách: tác giả, nhà xuất bản, ngày phát hành, gợi ý nhập hàng.</p>
-        <a href="/Books/Detail/1" class="btn btn-light">Xem mẫu →</a>
+        <div class="feature-icon"></div>
+        <h3>Trash & Restore</h3>
+        <p>Sách bị xóa vẫn được lưu trong Trash, có thể khôi phục bất cứ lúc nào.</p>
+        <a asp-controller="Books" asp-action="Trash" class="btn btn-light">Xem Trash →</a>
     </div>
-
     <div class="feature-card">
-        <div class="feature-icon">📊</div>
-        <h3>Thống kê tồn kho</h3>
-        <p>Theo dõi tổng giá trị kho hàng, số đầu sách hết hàng và các chỉ số quan trọng khác.</p>
-        <a href="/Books/Stats" class="btn btn-light">Xem thống kê →</a>
+        <div class="feature-icon"></div>
+        <h3>Health Check</h3>
+        <p>Kiểm tra trạng thái ứng dụng và database theo chuẩn liveness/readiness.</p>
+        <a href="/health/ready" class="btn btn-light">Xem Health →</a>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon"></div>
+        <h3>API + ProblemDetails</h3>
+        <p>API trả lỗi chuẩn ProblemDetails có traceId và errorCode để dò log.</p>
+        <a href="/api/books/9999" class="btn btn-light">Test API 404 →</a>
     </div>
 </div>

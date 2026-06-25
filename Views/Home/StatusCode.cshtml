@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Lỗi";
+    var code = ViewData["StatusCode"];
+}
+
+<div class="page-header">
+    <h2 class="page-title">Lỗi @code</h2>
+    <p class="page-description">
+        @if (code?.ToString() == "404")
+        {
+            <span>Trang không tồn tại.</span>
+        }
+        else
+        {
+            <span>Đã xảy ra lỗi. Vui lòng thử lại.</span>
+        }
+    </p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-light">← Về trang chủ</a>
+</div>

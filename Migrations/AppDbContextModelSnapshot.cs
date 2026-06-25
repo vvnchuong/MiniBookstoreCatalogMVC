@@ -33,15 +33,25 @@ namespace BookstoreCatalog.Mvc.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("GenreId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsDeleted")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Isbn")
                         .IsRequired()
                         .HasMaxLength(30)
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime>("LastUpdatedAt")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("MinStock")
@@ -58,6 +68,12 @@ namespace BookstoreCatalog.Mvc.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("TEXT");
 
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("BLOB");
+
                     b.Property<int>("Stock")
                         .HasColumnType("INTEGER");
 
@@ -66,7 +82,13 @@ namespace BookstoreCatalog.Mvc.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("BookCode")
+                        .IsUnique();
 
                     b.HasIndex("GenreId");
 
@@ -78,13 +100,15 @@ namespace BookstoreCatalog.Mvc.Migrations
                             Id = 1,
                             Author = "Dale Carnegie",
                             BookCode = "BOOK-001",
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             GenreId = 1,
+                            IsDeleted = false,
                             Isbn = "978-604-01-0001-1",
-                            LastUpdatedAt = new DateTime(2025, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MinStock = 10,
                             Price = 86000m,
                             PublishedDate = new DateTime(2020, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Publisher = "NXB Tổng Hợp TP.HCM",
+                            RowVersion = new byte[0],
                             Stock = 45,
                             Title = "Đắc Nhân Tâm"
                         },
@@ -93,13 +117,15 @@ namespace BookstoreCatalog.Mvc.Migrations
                             Id = 2,
                             Author = "Paulo Coelho",
                             BookCode = "BOOK-002",
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             GenreId = 2,
+                            IsDeleted = false,
                             Isbn = "978-604-01-0002-2",
-                            LastUpdatedAt = new DateTime(2025, 1, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MinStock = 10,
                             Price = 79000m,
                             PublishedDate = new DateTime(2019, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Publisher = "NXB Hội Nhà Văn",
+                            RowVersion = new byte[0],
                             Stock = 8,
                             Title = "Nhà Giả Kim"
                         },
@@ -108,13 +134,15 @@ namespace BookstoreCatalog.Mvc.Migrations
                             Id = 3,
                             Author = "Adam Khoo",
                             BookCode = "BOOK-003",
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             GenreId = 1,
+                            IsDeleted = false,
                             Isbn = "978-604-01-0003-3",
-                            LastUpdatedAt = new DateTime(2025, 1, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MinStock = 5,
                             Price = 118000m,
                             PublishedDate = new DateTime(2018, 9, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Publisher = "NXB Phụ Nữ",
+                            RowVersion = new byte[0],
                             Stock = 0,
                             Title = "Tôi Tài Giỏi, Bạn Cũng Thế!"
                         },
@@ -123,13 +151,15 @@ namespace BookstoreCatalog.Mvc.Migrations
                             Id = 4,
                             Author = "J.K. Rowling",
                             BookCode = "BOOK-004",
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             GenreId = 5,
+                            IsDeleted = false,
                             Isbn = "978-604-01-0004-4",
-                            LastUpdatedAt = new DateTime(2025, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MinStock = 8,
                             Price = 145000m,
                             PublishedDate = new DateTime(2017, 1, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Publisher = "NXB Trẻ",
+                            RowVersion = new byte[0],
                             Stock = 32,
                             Title = "Harry Potter và Hòn Đá Phù Thủy"
                         },
@@ -138,13 +168,15 @@ namespace BookstoreCatalog.Mvc.Migrations
                             Id = 5,
                             Author = "Robert C. Martin",
                             BookCode = "BOOK-005",
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             GenreId = 3,
+                            IsDeleted = false,
                             Isbn = "978-604-01-0005-5",
-                            LastUpdatedAt = new DateTime(2025, 1, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MinStock = 5,
                             Price = 230000m,
                             PublishedDate = new DateTime(2021, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Publisher = "NXB Khoa Học Kỹ Thuật",
+                            RowVersion = new byte[0],
                             Stock = 3,
                             Title = "Clean Code"
                         },
@@ -153,13 +185,15 @@ namespace BookstoreCatalog.Mvc.Migrations
                             Id = 6,
                             Author = "Yuval Noah Harari",
                             BookCode = "BOOK-006",
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             GenreId = 4,
+                            IsDeleted = false,
                             Isbn = "978-604-01-0006-6",
-                            LastUpdatedAt = new DateTime(2025, 1, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MinStock = 6,
                             Price = 189000m,
                             PublishedDate = new DateTime(2019, 11, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Publisher = "NXB Tri Thức",
+                            RowVersion = new byte[0],
                             Stock = 17,
                             Title = "Sapiens: Lược Sử Loài Người"
                         },
@@ -168,13 +202,15 @@ namespace BookstoreCatalog.Mvc.Migrations
                             Id = 7,
                             Author = "David J. Schwartz",
                             BookCode = "BOOK-007",
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             GenreId = 1,
+                            IsDeleted = false,
                             Isbn = "978-604-01-0007-7",
-                            LastUpdatedAt = new DateTime(2025, 1, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MinStock = 5,
                             Price = 95000m,
                             PublishedDate = new DateTime(2020, 7, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Publisher = "NXB Lao Động",
+                            RowVersion = new byte[0],
                             Stock = 0,
                             Title = "Dám Nghĩ Lớn"
                         },
@@ -183,13 +219,15 @@ namespace BookstoreCatalog.Mvc.Migrations
                             Id = 8,
                             Author = "Gang of Four",
                             BookCode = "BOOK-008",
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             GenreId = 3,
+                            IsDeleted = false,
                             Isbn = "978-604-01-0008-8",
-                            LastUpdatedAt = new DateTime(2025, 1, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             MinStock = 4,
                             Price = 275000m,
                             PublishedDate = new DateTime(2022, 2, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Publisher = "NXB Khoa Học Kỹ Thuật",
+                            RowVersion = new byte[0],
                             Stock = 12,
                             Title = "Design Patterns"
                         });
@@ -219,7 +257,7 @@ namespace BookstoreCatalog.Mvc.Migrations
                         new
                         {
                             Id = 1,
-                            Description = "Sách phát triển bản thân, tư duy, kỹ năng mềm",
+                            Description = "Phát triển bản thân, tư duy",
                             Name = "Kỹ năng sống"
                         },
                         new
@@ -231,7 +269,7 @@ namespace BookstoreCatalog.Mvc.Migrations
                         new
                         {
                             Id = 3,
-                            Description = "Lập trình, kiến trúc phần mềm, công nghệ",
+                            Description = "Lập trình, kiến trúc phần mềm",
                             Name = "Công nghệ thông tin"
                         },
                         new
@@ -243,7 +281,7 @@ namespace BookstoreCatalog.Mvc.Migrations
                         new
                         {
                             Id = 5,
-                            Description = "Sách dành cho trẻ em và thiếu niên",
+                            Description = "Sách dành cho trẻ em",
                             Name = "Văn học thiếu nhi"
                         });
                 });
