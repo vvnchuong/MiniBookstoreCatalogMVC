@@ -1,0 +1,38 @@
+@model List<SaleHistoryViewModel>
+@{ ViewData["Title"] = "Lịch sử bán hàng"; }
+
+<div class="page-header">
+    <h2 class="page-title">🧾 Lịch Sử Bán Hàng</h2>
+    @if (User.IsInRole("Admin") || User.IsInRole("Staff"))
+    {
+        <a asp-action="Create" class="btn">+ Tạo giao dịch</a>
+    }
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="success-box">✅ @TempData["SuccessMessage"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="warning-box">Chưa có giao dịch nào.</div>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>Mã GD</th><th>Thời gian</th><th>Khách hàng</th><th>Số lượng</th><th>Tổng tiền</th></tr></thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td><code>@s.SaleCode</code></td>
+                    <td>@s.CreatedAtText</td>
+                    <td>@s.CustomerName</td>
+                    <td>@s.ItemCount cuốn</td>
+                    <td><strong>@s.TotalAmountText</strong></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

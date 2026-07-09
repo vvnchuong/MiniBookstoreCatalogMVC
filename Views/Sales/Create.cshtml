@@ -1,0 +1,62 @@
+@model SaleCreateViewModel
+@{ ViewData["Title"] = "Tạo giao dịch bán sách"; }
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Tạo Giao Dịch Bán Sách</h2>
+    </div>
+    <a asp-action="Index" class="btn btn-light">← Lịch sử</a>
+</div>
+
+<div class="form-layout">
+    <form class="form-box" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="form-group">
+            <label asp-for="BookId">Chọn sách</label>
+            <select asp-for="BookId" class="form-control">
+                <option value="">-- Chọn sách --</option>
+                @foreach (var b in Model.AvailableBooks)
+                {
+                    <option value="@b.Id">[@b.BookCode] @b.Title — @b.PriceText (còn @b.Stock cuốn)</option>
+                }
+            </select>
+            <span asp-validation-for="BookId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="CustomerName"></label>
+            <input asp-for="CustomerName" class="form-control" placeholder="Nguyễn Văn A" />
+            <span asp-validation-for="CustomerName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Quantity"></label>
+            <input asp-for="Quantity" class="form-control" type="number" min="1" max="100" />
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Note"></label>
+            <input asp-for="Note" class="form-control" placeholder="Tùy chọn" />
+        </div>
+
+        <button class="btn" type="submit">Xác nhận bán</button>
+    </form>
+
+    @* <div class="form-hint-box">
+        <h4>⚡ Luồng Transaction</h4>
+        <ol style="padding-left:18px;line-height:2;font-size:0.85rem">
+            <li>Kiểm tra sách tồn tại</li>
+            <li>Kiểm tra tồn kho ≥ số lượng yêu cầu</li>
+            <li>Tạo bản ghi Sale</li>
+            <li>Tạo bản ghi SaleItem</li>
+            <li>Trừ Book.Stock</li>
+            <li>CommitAsync()</li>
+        </ol>
+        <p style="margin-top:12px;color:#dc2626;font-size:0.85rem">
+            ⚠️ Nếu lỗi bất kỳ bước nào → RollbackAsync().
+        </p>
+    </div> *@
+</div>

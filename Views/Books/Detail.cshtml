@@ -4,10 +4,19 @@
 <div class="page-header">
     <div>
         <h2 class="page-title">Chi Tiết Sách</h2>
-        <p class="page-description">Thông tin đầy đủ từ database.</p>
     </div>
-    <a asp-controller="Books" asp-action="Index" class="btn btn-light">← Danh sách</a>
+    <a asp-action="Index" class="btn btn-light">← Danh sách</a>
 </div>
+
+@if (!string.IsNullOrEmpty(Model.ImageUrl))
+{
+    <img src="@Model.ImageUrl" style="max-width:180px;border-radius:8px;margin-bottom:16px;display:block" />
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="UploadImage" asp-route-id="@Model.Id" class="btn btn-light" style="margin-bottom:16px;display:inline-block">Đổi ảnh bìa</a>
+}
 
 <div class="detail-layout">
     <div>
@@ -22,6 +31,7 @@
             <tr><th>Tồn kho</th><td>@Model.Stock cuốn</td></tr>
             <tr><th>Mức tồn tối thiểu</th><td>@Model.MinStock cuốn</td></tr>
             <tr><th>Trạng thái</th><td>@Model.StockStatus</td></tr>
+            <tr><th>Mô tả</th><td>@Model.Description</td></tr>
             <tr><th>Ngày phát hành</th><td>@Model.PublishedDate.ToString("dd/MM/yyyy")</td></tr>
             <tr><th>Cập nhật lần cuối</th><td>@Model.UpdatedAtText</td></tr>
         </table>
@@ -30,32 +40,15 @@
     <div>
         @if (Model.Stock <= 0)
         {
-            <div class="side-card danger">
-                <h4>Trạng thái tồn kho</h4>
-                <h3>@Model.StockStatus</h3>
-                <p>Sách đã hết. Cần đặt nhập ngay từ nhà xuất bản.</p>
-            </div>
+            <div class="side-card danger"><h4>Trạng thái</h4><h3>@Model.StockStatus</h3></div>
         }
         else if (Model.Stock <= Model.MinStock)
         {
-            <div class="side-card warning">
-                <h4>Trạng thái tồn kho</h4>
-                <h3>@Model.StockStatus</h3>
-                <p>Tồn kho thấp hơn mức tối thiểu (@Model.MinStock cuốn). Nên nhập thêm sớm.</p>
-            </div>
+            <div class="side-card warning"><h4>Trạng thái</h4><h3>@Model.StockStatus</h3></div>
         }
         else
         {
-            <div class="side-card success">
-                <h4>Trạng thái tồn kho</h4>
-                <h3>@Model.StockStatus</h3>
-                <p>Tồn kho đang ổn định. Chưa cần nhập thêm.</p>
-            </div>
+            <div class="side-card success"><h4>Trạng thái</h4><h3>@Model.StockStatus</h3></div>
         }
-
-        <div class="side-card info">
-            <h4>Cập nhật lần cuối</h4>
-            <h3>@Model.UpdatedAtText</h3>
-        </div>
     </div>
 </div>

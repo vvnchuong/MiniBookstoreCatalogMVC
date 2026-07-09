@@ -6734,3 +6734,351 @@ System.IO.IOException: The process cannot access the file 'C:\Users\Lenovo\Deskt
 2026-06-25 10:51:13.133 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/favicon.ico - null null
 2026-06-25 10:51:13.143 +07:00 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'C:\Users\Lenovo\Desktop\project\.net\lab5\BookstoreCatalog.Mvc\wwwroot\favicon.ico'
 2026-06-25 10:51:13.146 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/favicon.ico - 200 5430 image/x-icon 12.5443ms
+2026-06-25 10:51:56.914 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Home/HealthCheck - null null
+2026-06-25 10:51:56.921 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.HealthCheck (BookstoreCatalog.Mvc)'
+2026-06-25 10:51:56.924 +07:00 [INF] Route matched with {action = "HealthCheck", controller = "Home"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult HealthCheck() on controller BookstoreCatalog.Mvc.Controllers.HomeController (BookstoreCatalog.Mvc).
+2026-06-25 10:51:57.022 +07:00 [INF] Executing ViewResult, running view HealthCheck.
+2026-06-25 10:51:57.032 +07:00 [INF] Executed ViewResult - view HealthCheck executed in 11.139ms.
+2026-06-25 10:51:57.033 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.HomeController.HealthCheck (BookstoreCatalog.Mvc) in 107.0878ms
+2026-06-25 10:51:57.035 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.HealthCheck (BookstoreCatalog.Mvc)'
+2026-06-25 10:51:57.038 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Home/HealthCheck - 200 null text/html; charset=utf-8 124.0043ms
+2026-06-25 10:51:57.048 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/health/ready - null null
+2026-06-25 10:51:57.050 +07:00 [INF] Executing endpoint 'Health checks'
+2026-06-25 10:51:57.497 +07:00 [WRN] Entity 'Book' has a global query filter defined and is the required end of a relationship with the entity 'SaleItem'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+2026-06-25 10:51:57.686 +07:00 [INF] Executed endpoint 'Health checks'
+2026-06-25 10:51:57.689 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/health/ready - 200 null application/json 640.8718ms
+2026-06-25 10:51:57.858 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Home/HealthCheck - null null
+2026-06-25 10:51:57.864 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.HealthCheck (BookstoreCatalog.Mvc)'
+2026-06-25 10:51:57.866 +07:00 [INF] Route matched with {action = "HealthCheck", controller = "Home"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult HealthCheck() on controller BookstoreCatalog.Mvc.Controllers.HomeController (BookstoreCatalog.Mvc).
+2026-06-25 10:51:57.872 +07:00 [INF] Executing ViewResult, running view HealthCheck.
+2026-06-25 10:51:57.874 +07:00 [INF] Executed ViewResult - view HealthCheck executed in 2.0686ms.
+2026-06-25 10:51:57.875 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.HomeController.HealthCheck (BookstoreCatalog.Mvc) in 7.4261ms
+2026-06-25 10:51:57.877 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.HealthCheck (BookstoreCatalog.Mvc)'
+2026-06-25 10:51:57.878 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Home/HealthCheck - 200 null text/html; charset=utf-8 19.5383ms
+2026-06-25 10:51:57.889 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/health/ready - null null
+2026-06-25 10:51:57.892 +07:00 [INF] Executing endpoint 'Health checks'
+2026-06-25 10:51:57.918 +07:00 [INF] Executed endpoint 'Health checks'
+2026-06-25 10:51:57.919 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/health/ready - 200 null application/json 30.4061ms
+2026-06-25 10:51:58.569 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Home/ApiError - null null
+2026-06-25 10:51:58.572 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.ApiError (BookstoreCatalog.Mvc)'
+2026-06-25 10:51:58.577 +07:00 [INF] Route matched with {action = "ApiError", controller = "Home"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult ApiError() on controller BookstoreCatalog.Mvc.Controllers.HomeController (BookstoreCatalog.Mvc).
+2026-06-25 10:51:58.581 +07:00 [INF] Executing ViewResult, running view ApiError.
+2026-06-25 10:51:58.589 +07:00 [INF] Executed ViewResult - view ApiError executed in 9.4746ms.
+2026-06-25 10:51:58.591 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.HomeController.ApiError (BookstoreCatalog.Mvc) in 11.7481ms
+2026-06-25 10:51:58.592 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.ApiError (BookstoreCatalog.Mvc)'
+2026-06-25 10:51:58.593 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Home/ApiError - 200 null text/html; charset=utf-8 24.0534ms
+2026-06-25 10:51:58.604 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/api/books/9999 - null null
+2026-06-25 10:51:58.607 +07:00 [INF] Executing endpoint 'HTTP: GET /api/books/{id:int}'
+2026-06-25 10:51:59.057 +07:00 [INF] Executed DbCommand (10ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."Author", "b"."BookCode", "b"."CreatedAt", "b"."DeletedAt", "b"."Description", "b"."GenreId", "b"."IsDeleted", "b"."Isbn", "b"."MinStock", "b"."Price", "b"."PublishedDate", "b"."Publisher", "b"."RowVersion", "b"."Stock", "b"."Title", "b"."UpdatedAt", "g"."Id", "g"."Description", "g"."Name"
+FROM "Books" AS "b"
+INNER JOIN "Genres" AS "g" ON "b"."GenreId" = "g"."Id"
+WHERE NOT ("b"."IsDeleted") AND "b"."Id" = @id
+LIMIT 1
+2026-06-25 10:51:59.072 +07:00 [INF] Setting HTTP status code 404.
+2026-06-25 10:51:59.096 +07:00 [INF] Executed endpoint 'HTTP: GET /api/books/{id:int}'
+2026-06-25 10:51:59.099 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/api/books/9999 - 404 null application/problem+json 495.2998ms
+2026-06-25 11:05:43.505 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/health/ready - null null
+2026-06-25 11:05:43.525 +07:00 [INF] Executing endpoint 'Health checks'
+2026-06-25 11:05:43.537 +07:00 [INF] Executed endpoint 'Health checks'
+2026-06-25 11:05:43.538 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/health/ready - 200 null application/json 32.5733ms
+2026-06-25 11:05:44.104 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/ - null null
+2026-06-25 11:05:44.106 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 11:05:44.111 +07:00 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller BookstoreCatalog.Mvc.Controllers.HomeController (BookstoreCatalog.Mvc).
+2026-06-25 11:05:44.130 +07:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+2026-06-25 11:05:44.136 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted")
+2026-06-25 11:05:44.141 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+WHERE "b"."IsDeleted"
+2026-06-25 11:05:44.146 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Stock" > 0 AND "b"."Stock" <= 5
+2026-06-25 11:05:44.149 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Stock" <= 0
+2026-06-25 11:05:44.153 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Sales" AS "s"
+2026-06-25 11:05:44.158 +07:00 [INF] Executed DbCommand (1ms) [Parameters=[@today='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Sales" AS "s"
+WHERE "s"."CreatedAt" >= @today
+2026-06-25 11:05:44.163 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Genres" AS "g"
+2026-06-25 11:05:44.165 +07:00 [INF] Executing ViewResult, running view Index.
+2026-06-25 11:05:44.170 +07:00 [INF] Executed ViewResult - view Index executed in 5.7844ms.
+2026-06-25 11:05:44.172 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.HomeController.Index (BookstoreCatalog.Mvc) in 59.0179ms
+2026-06-25 11:05:44.172 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 11:05:44.173 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/ - 200 null text/html; charset=utf-8 69.6698ms
+2026-06-25 11:05:52.847 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Home/ApiError - null null
+2026-06-25 11:05:52.849 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.ApiError (BookstoreCatalog.Mvc)'
+2026-06-25 11:05:52.850 +07:00 [INF] Route matched with {action = "ApiError", controller = "Home"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult ApiError() on controller BookstoreCatalog.Mvc.Controllers.HomeController (BookstoreCatalog.Mvc).
+2026-06-25 11:05:52.853 +07:00 [INF] Executing ViewResult, running view ApiError.
+2026-06-25 11:05:52.854 +07:00 [INF] Executed ViewResult - view ApiError executed in 1.3303ms.
+2026-06-25 11:05:52.855 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.HomeController.ApiError (BookstoreCatalog.Mvc) in 2.4431ms
+2026-06-25 11:05:52.856 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.ApiError (BookstoreCatalog.Mvc)'
+2026-06-25 11:05:52.857 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Home/ApiError - 200 null text/html; charset=utf-8 9.7995ms
+2026-06-25 11:05:52.868 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/api/books/9999 - null null
+2026-06-25 11:05:52.870 +07:00 [INF] Executing endpoint 'HTTP: GET /api/books/{id:int}'
+2026-06-25 11:05:52.877 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."Author", "b"."BookCode", "b"."CreatedAt", "b"."DeletedAt", "b"."Description", "b"."GenreId", "b"."IsDeleted", "b"."Isbn", "b"."MinStock", "b"."Price", "b"."PublishedDate", "b"."Publisher", "b"."RowVersion", "b"."Stock", "b"."Title", "b"."UpdatedAt", "g"."Id", "g"."Description", "g"."Name"
+FROM "Books" AS "b"
+INNER JOIN "Genres" AS "g" ON "b"."GenreId" = "g"."Id"
+WHERE NOT ("b"."IsDeleted") AND "b"."Id" = @id
+LIMIT 1
+2026-06-25 11:05:52.879 +07:00 [INF] Setting HTTP status code 404.
+2026-06-25 11:05:52.880 +07:00 [INF] Executed endpoint 'HTTP: GET /api/books/{id:int}'
+2026-06-25 11:05:52.881 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/api/books/9999 - 404 null application/problem+json 12.8638ms
+2026-06-25 11:05:55.580 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/ - null null
+2026-06-25 11:05:55.584 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 11:05:55.585 +07:00 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller BookstoreCatalog.Mvc.Controllers.HomeController (BookstoreCatalog.Mvc).
+2026-06-25 11:05:55.587 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+2026-06-25 11:05:55.589 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted")
+2026-06-25 11:05:55.591 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+WHERE "b"."IsDeleted"
+2026-06-25 11:05:55.593 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Stock" > 0 AND "b"."Stock" <= 5
+2026-06-25 11:05:55.594 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Stock" <= 0
+2026-06-25 11:05:55.595 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Sales" AS "s"
+2026-06-25 11:05:55.597 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[@today='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Sales" AS "s"
+WHERE "s"."CreatedAt" >= @today
+2026-06-25 11:05:55.598 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Genres" AS "g"
+2026-06-25 11:05:55.599 +07:00 [INF] Executing ViewResult, running view Index.
+2026-06-25 11:05:55.601 +07:00 [INF] Executed ViewResult - view Index executed in 1.4445ms.
+2026-06-25 11:05:55.602 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.HomeController.Index (BookstoreCatalog.Mvc) in 15.8189ms
+2026-06-25 11:05:55.603 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 11:05:55.604 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/ - 200 null text/html; charset=utf-8 23.8341ms
+2026-06-25 11:05:57.724 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Books - null null
+2026-06-25 11:05:57.726 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 11:05:57.732 +07:00 [INF] Route matched with {action = "Index", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller BookstoreCatalog.Mvc.Controllers.BooksController (BookstoreCatalog.Mvc).
+2026-06-25 11:05:57.756 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."BookCode", "b"."Title", "b"."Author", "g"."Name" AS "GenreName", "b"."Price", "b"."Stock", "b"."MinStock", "b"."CreatedAt"
+FROM "Books" AS "b"
+INNER JOIN "Genres" AS "g" ON "b"."GenreId" = "g"."Id"
+WHERE NOT ("b"."IsDeleted")
+ORDER BY "b"."CreatedAt" DESC
+2026-06-25 11:05:57.762 +07:00 [INF] Executing ViewResult, running view Index.
+2026-06-25 11:05:57.772 +07:00 [INF] Executed ViewResult - view Index executed in 10.8725ms.
+2026-06-25 11:05:57.774 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.BooksController.Index (BookstoreCatalog.Mvc) in 40.912ms
+2026-06-25 11:05:57.775 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 11:05:57.775 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Books - 200 null text/html; charset=utf-8 51.5992ms
+2026-06-25 11:06:00.764 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Books/AdjustStock/9 - null null
+2026-06-25 11:06:00.766 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:00.775 +07:00 [INF] Route matched with {action = "AdjustStock", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AdjustStock(Int32) on controller BookstoreCatalog.Mvc.Controllers.BooksController (BookstoreCatalog.Mvc).
+2026-06-25 11:06:00.786 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."Author", "b"."BookCode", "b"."CreatedAt", "b"."DeletedAt", "b"."Description", "b"."GenreId", "b"."IsDeleted", "b"."Isbn", "b"."MinStock", "b"."Price", "b"."PublishedDate", "b"."Publisher", "b"."RowVersion", "b"."Stock", "b"."Title", "b"."UpdatedAt"
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Id" = @id
+LIMIT 1
+2026-06-25 11:06:00.830 +07:00 [INF] Executing ViewResult, running view AdjustStock.
+2026-06-25 11:06:00.856 +07:00 [INF] Executed ViewResult - view AdjustStock executed in 26.2626ms.
+2026-06-25 11:06:00.857 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc) in 80.4041ms
+2026-06-25 11:06:00.858 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:00.859 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Books/AdjustStock/9 - 200 null text/html; charset=utf-8 94.6755ms
+2026-06-25 11:06:03.345 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Books/AdjustStock/9 - null null
+2026-06-25 11:06:03.347 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:03.348 +07:00 [INF] Route matched with {action = "AdjustStock", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AdjustStock(Int32) on controller BookstoreCatalog.Mvc.Controllers.BooksController (BookstoreCatalog.Mvc).
+2026-06-25 11:06:03.352 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."Author", "b"."BookCode", "b"."CreatedAt", "b"."DeletedAt", "b"."Description", "b"."GenreId", "b"."IsDeleted", "b"."Isbn", "b"."MinStock", "b"."Price", "b"."PublishedDate", "b"."Publisher", "b"."RowVersion", "b"."Stock", "b"."Title", "b"."UpdatedAt"
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Id" = @id
+LIMIT 1
+2026-06-25 11:06:03.354 +07:00 [INF] Executing ViewResult, running view AdjustStock.
+2026-06-25 11:06:03.356 +07:00 [INF] Executed ViewResult - view AdjustStock executed in 2.4073ms.
+2026-06-25 11:06:03.357 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc) in 7.871ms
+2026-06-25 11:06:03.358 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:03.359 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Books/AdjustStock/9 - 200 null text/html; charset=utf-8 14.1406ms
+2026-06-25 11:06:07.591 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Books/AdjustStock/5 - null null
+2026-06-25 11:06:07.594 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:07.594 +07:00 [INF] Route matched with {action = "AdjustStock", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AdjustStock(Int32) on controller BookstoreCatalog.Mvc.Controllers.BooksController (BookstoreCatalog.Mvc).
+2026-06-25 11:06:07.597 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."Author", "b"."BookCode", "b"."CreatedAt", "b"."DeletedAt", "b"."Description", "b"."GenreId", "b"."IsDeleted", "b"."Isbn", "b"."MinStock", "b"."Price", "b"."PublishedDate", "b"."Publisher", "b"."RowVersion", "b"."Stock", "b"."Title", "b"."UpdatedAt"
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Id" = @id
+LIMIT 1
+2026-06-25 11:06:07.600 +07:00 [INF] Executing ViewResult, running view AdjustStock.
+2026-06-25 11:06:07.601 +07:00 [INF] Executed ViewResult - view AdjustStock executed in 1.8895ms.
+2026-06-25 11:06:07.602 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc) in 6.7594ms
+2026-06-25 11:06:07.603 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:07.604 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Books/AdjustStock/5 - 200 null text/html; charset=utf-8 12.7913ms
+2026-06-25 11:06:10.446 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Books/AdjustStock/5 - null null
+2026-06-25 11:06:10.448 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:10.451 +07:00 [INF] Route matched with {action = "AdjustStock", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AdjustStock(Int32) on controller BookstoreCatalog.Mvc.Controllers.BooksController (BookstoreCatalog.Mvc).
+2026-06-25 11:06:10.454 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."Author", "b"."BookCode", "b"."CreatedAt", "b"."DeletedAt", "b"."Description", "b"."GenreId", "b"."IsDeleted", "b"."Isbn", "b"."MinStock", "b"."Price", "b"."PublishedDate", "b"."Publisher", "b"."RowVersion", "b"."Stock", "b"."Title", "b"."UpdatedAt"
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Id" = @id
+LIMIT 1
+2026-06-25 11:06:10.455 +07:00 [INF] Executing ViewResult, running view AdjustStock.
+2026-06-25 11:06:10.457 +07:00 [INF] Executed ViewResult - view AdjustStock executed in 2.0816ms.
+2026-06-25 11:06:10.459 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc) in 6.3165ms
+2026-06-25 11:06:10.460 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:10.460 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Books/AdjustStock/5 - 200 null text/html; charset=utf-8 13.9733ms
+2026-06-25 11:06:36.130 +07:00 [INF] Request starting HTTP/1.1 POST http://localhost:5208/Books/AdjustStock/5 - application/x-www-form-urlencoded 286
+2026-06-25 11:06:36.131 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:36.137 +07:00 [INF] Route matched with {action = "AdjustStock", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AdjustStock(Int32, BookstoreCatalog.Mvc.ViewModels.BookAdjustStockViewModel) on controller BookstoreCatalog.Mvc.Controllers.BooksController (BookstoreCatalog.Mvc).
+2026-06-25 11:06:36.149 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."Author", "b"."BookCode", "b"."CreatedAt", "b"."DeletedAt", "b"."Description", "b"."GenreId", "b"."IsDeleted", "b"."Isbn", "b"."MinStock", "b"."Price", "b"."PublishedDate", "b"."Publisher", "b"."RowVersion", "b"."Stock", "b"."Title", "b"."UpdatedAt"
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Id" = @id
+LIMIT 1
+2026-06-25 11:06:36.211 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[@p2='?' (DbType = Int32), @p3='?' (DbType = Binary), @p0='?' (DbType = Int32), @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Books" SET "Stock" = @p0, "UpdatedAt" = @p1
+WHERE "Id" = @p2 AND "RowVersion" = @p3
+RETURNING "RowVersion";
+2026-06-25 11:06:36.228 +07:00 [INF] Book stock adjusted. BookId=5, Adjustment=10, NewStock=13
+2026-06-25 11:06:36.230 +07:00 [INF] Executing RedirectResult, redirecting to /Books.
+2026-06-25 11:06:36.231 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc) in 92.6727ms
+2026-06-25 11:06:36.232 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:36.233 +07:00 [INF] Request finished HTTP/1.1 POST http://localhost:5208/Books/AdjustStock/5 - 302 0 null 102.9346ms
+2026-06-25 11:06:36.235 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Books - null null
+2026-06-25 11:06:36.236 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:36.236 +07:00 [INF] Route matched with {action = "Index", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller BookstoreCatalog.Mvc.Controllers.BooksController (BookstoreCatalog.Mvc).
+2026-06-25 11:06:36.239 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."BookCode", "b"."Title", "b"."Author", "g"."Name" AS "GenreName", "b"."Price", "b"."Stock", "b"."MinStock", "b"."CreatedAt"
+FROM "Books" AS "b"
+INNER JOIN "Genres" AS "g" ON "b"."GenreId" = "g"."Id"
+WHERE NOT ("b"."IsDeleted")
+ORDER BY "b"."CreatedAt" DESC
+2026-06-25 11:06:36.241 +07:00 [INF] Executing ViewResult, running view Index.
+2026-06-25 11:06:36.242 +07:00 [INF] Executed ViewResult - view Index executed in 1.7256ms.
+2026-06-25 11:06:36.243 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.BooksController.Index (BookstoreCatalog.Mvc) in 6.2406ms
+2026-06-25 11:06:36.244 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:36.245 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Books - 200 null text/html; charset=utf-8 10.1466ms
+2026-06-25 11:06:37.235 +07:00 [INF] Request starting HTTP/1.1 POST http://localhost:5208/Books/AdjustStock/5 - application/x-www-form-urlencoded 286
+2026-06-25 11:06:37.237 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:37.238 +07:00 [INF] Route matched with {action = "AdjustStock", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AdjustStock(Int32, BookstoreCatalog.Mvc.ViewModels.BookAdjustStockViewModel) on controller BookstoreCatalog.Mvc.Controllers.BooksController (BookstoreCatalog.Mvc).
+2026-06-25 11:06:37.243 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."Author", "b"."BookCode", "b"."CreatedAt", "b"."DeletedAt", "b"."Description", "b"."GenreId", "b"."IsDeleted", "b"."Isbn", "b"."MinStock", "b"."Price", "b"."PublishedDate", "b"."Publisher", "b"."RowVersion", "b"."Stock", "b"."Title", "b"."UpdatedAt"
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Id" = @id
+LIMIT 1
+2026-06-25 11:06:37.246 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[@p2='?' (DbType = Int32), @p3='?' (DbType = Binary), @p0='?' (DbType = Int32), @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Books" SET "Stock" = @p0, "UpdatedAt" = @p1
+WHERE "Id" = @p2 AND "RowVersion" = @p3
+RETURNING "RowVersion";
+2026-06-25 11:06:37.248 +07:00 [INF] Book stock adjusted. BookId=5, Adjustment=10, NewStock=23
+2026-06-25 11:06:37.250 +07:00 [INF] Executing RedirectResult, redirecting to /Books.
+2026-06-25 11:06:37.250 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc) in 11.4136ms
+2026-06-25 11:06:37.251 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:37.252 +07:00 [INF] Request finished HTTP/1.1 POST http://localhost:5208/Books/AdjustStock/5 - 302 0 null 16.3646ms
+2026-06-25 11:06:37.254 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Books - null null
+2026-06-25 11:06:37.255 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:37.256 +07:00 [INF] Route matched with {action = "Index", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller BookstoreCatalog.Mvc.Controllers.BooksController (BookstoreCatalog.Mvc).
+2026-06-25 11:06:37.258 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."BookCode", "b"."Title", "b"."Author", "g"."Name" AS "GenreName", "b"."Price", "b"."Stock", "b"."MinStock", "b"."CreatedAt"
+FROM "Books" AS "b"
+INNER JOIN "Genres" AS "g" ON "b"."GenreId" = "g"."Id"
+WHERE NOT ("b"."IsDeleted")
+ORDER BY "b"."CreatedAt" DESC
+2026-06-25 11:06:37.259 +07:00 [INF] Executing ViewResult, running view Index.
+2026-06-25 11:06:37.261 +07:00 [INF] Executed ViewResult - view Index executed in 2.1177ms.
+2026-06-25 11:06:37.262 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.BooksController.Index (BookstoreCatalog.Mvc) in 5.2708ms
+2026-06-25 11:06:37.263 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 11:06:37.264 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Books - 200 null text/html; charset=utf-8 10.0046ms
+2026-06-25 11:07:39.542 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/health/ready - null null
+2026-06-25 11:07:39.544 +07:00 [INF] Executing endpoint 'Health checks'
+2026-06-25 11:07:39.545 +07:00 [INF] Executed endpoint 'Health checks'
+2026-06-25 11:07:39.546 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/health/ready - 200 null application/json 4.1398ms
+2026-06-25 11:08:14.749 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/api/books/9999 - null null
+2026-06-25 11:08:14.751 +07:00 [INF] Executing endpoint 'HTTP: GET /api/books/{id:int}'
+2026-06-25 11:08:14.752 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."Author", "b"."BookCode", "b"."CreatedAt", "b"."DeletedAt", "b"."Description", "b"."GenreId", "b"."IsDeleted", "b"."Isbn", "b"."MinStock", "b"."Price", "b"."PublishedDate", "b"."Publisher", "b"."RowVersion", "b"."Stock", "b"."Title", "b"."UpdatedAt", "g"."Id", "g"."Description", "g"."Name"
+FROM "Books" AS "b"
+INNER JOIN "Genres" AS "g" ON "b"."GenreId" = "g"."Id"
+WHERE NOT ("b"."IsDeleted") AND "b"."Id" = @id
+LIMIT 1
+2026-06-25 11:08:14.755 +07:00 [INF] Setting HTTP status code 404.
+2026-06-25 11:08:14.757 +07:00 [INF] Executed endpoint 'HTTP: GET /api/books/{id:int}'
+2026-06-25 11:08:14.758 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/api/books/9999 - 404 null application/problem+json 9.2958ms
+2026-06-25 14:01:23.368 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Books/AdjustStock/5 - null null
+2026-06-25 14:01:23.370 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 14:01:23.372 +07:00 [INF] Route matched with {action = "AdjustStock", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AdjustStock(Int32) on controller BookstoreCatalog.Mvc.Controllers.BooksController (BookstoreCatalog.Mvc).
+2026-06-25 14:01:23.380 +07:00 [INF] Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."Author", "b"."BookCode", "b"."CreatedAt", "b"."DeletedAt", "b"."Description", "b"."GenreId", "b"."IsDeleted", "b"."Isbn", "b"."MinStock", "b"."Price", "b"."PublishedDate", "b"."Publisher", "b"."RowVersion", "b"."Stock", "b"."Title", "b"."UpdatedAt"
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Id" = @id
+LIMIT 1
+2026-06-25 14:01:23.384 +07:00 [INF] Executing ViewResult, running view AdjustStock.
+2026-06-25 14:01:23.386 +07:00 [INF] Executed ViewResult - view AdjustStock executed in 3.9373ms.
+2026-06-25 14:01:23.387 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc) in 13.7725ms
+2026-06-25 14:01:23.388 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.AdjustStock (BookstoreCatalog.Mvc)'
+2026-06-25 14:01:23.389 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Books/AdjustStock/5 - 200 null text/html; charset=utf-8 21.3396ms
+2026-06-25 14:01:27.705 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/Books - null null
+2026-06-25 14:01:27.707 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 14:01:27.708 +07:00 [INF] Route matched with {action = "Index", controller = "Books"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller BookstoreCatalog.Mvc.Controllers.BooksController (BookstoreCatalog.Mvc).
+2026-06-25 14:01:27.712 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "b"."Id", "b"."BookCode", "b"."Title", "b"."Author", "g"."Name" AS "GenreName", "b"."Price", "b"."Stock", "b"."MinStock", "b"."CreatedAt"
+FROM "Books" AS "b"
+INNER JOIN "Genres" AS "g" ON "b"."GenreId" = "g"."Id"
+WHERE NOT ("b"."IsDeleted")
+ORDER BY "b"."CreatedAt" DESC
+2026-06-25 14:01:27.714 +07:00 [INF] Executing ViewResult, running view Index.
+2026-06-25 14:01:27.715 +07:00 [INF] Executed ViewResult - view Index executed in 1.9753ms.
+2026-06-25 14:01:27.716 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.BooksController.Index (BookstoreCatalog.Mvc) in 5.596ms
+2026-06-25 14:01:27.717 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.BooksController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 14:01:27.718 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/Books - 200 null text/html; charset=utf-8 12.5971ms
+2026-06-25 14:01:31.836 +07:00 [INF] Request starting HTTP/1.1 GET http://localhost:5208/ - null null
+2026-06-25 14:01:31.838 +07:00 [INF] Executing endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 14:01:31.839 +07:00 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller BookstoreCatalog.Mvc.Controllers.HomeController (BookstoreCatalog.Mvc).
+2026-06-25 14:01:31.841 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+2026-06-25 14:01:31.843 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted")
+2026-06-25 14:01:31.844 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+WHERE "b"."IsDeleted"
+2026-06-25 14:01:31.846 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Stock" > 0 AND "b"."Stock" <= 5
+2026-06-25 14:01:31.848 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Books" AS "b"
+WHERE NOT ("b"."IsDeleted") AND "b"."Stock" <= 0
+2026-06-25 14:01:31.849 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Sales" AS "s"
+2026-06-25 14:01:31.850 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[@today='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Sales" AS "s"
+WHERE "s"."CreatedAt" >= @today
+2026-06-25 14:01:31.852 +07:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Genres" AS "g"
+2026-06-25 14:01:31.854 +07:00 [INF] Executing ViewResult, running view Index.
+2026-06-25 14:01:31.855 +07:00 [INF] Executed ViewResult - view Index executed in 2.0234ms.
+2026-06-25 14:01:31.856 +07:00 [INF] Executed action BookstoreCatalog.Mvc.Controllers.HomeController.Index (BookstoreCatalog.Mvc) in 16.2012ms
+2026-06-25 14:01:31.857 +07:00 [INF] Executed endpoint 'BookstoreCatalog.Mvc.Controllers.HomeController.Index (BookstoreCatalog.Mvc)'
+2026-06-25 14:01:31.858 +07:00 [INF] Request finished HTTP/1.1 GET http://localhost:5208/ - 200 null text/html; charset=utf-8 22.0188ms

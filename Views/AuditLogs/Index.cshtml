@@ -1,28 +1,64 @@
-@model List<(string Time, string Level, string Message)>
+@model AuditLogSearchViewModel
 @{ ViewData["Title"] = "Audit Logs"; }
 
 <div class="page-header">
-    <h2 class="page-title">📋 Audit Logs</h2>
-    <p class="page-description">50 log gần nhất từ file logs/bookstore-*.txt</p>
+    <div>
+        <h2 class="page-title">Audit Logs</h2>
+    </div>
 </div>
 
-@if (!Model.Any())
+<form class="form-box" asp-action="Index" method="get"
+      style="display:grid;grid-template-columns:repeat(5,1fr) auto;gap:12px;align-items:end;margin-bottom:24px">
+    <div class="form-group" style="margin:0">
+        <label>User</label>
+        <input name="userName" class="form-control" value="@Model.UserName" />
+    </div>
+    <div class="form-group" style="margin:0">
+        <label>Action</label>
+        <input name="actionType" class="form-control" value="@Model.Action" />
+    </div>
+    <div class="form-group" style="margin:0">
+        <label>Result</label>
+        <select name="result" class="form-control">
+            <option value="">-- Tất cả --</option>
+            <option value="Success" selected="@(Model.Result == "Success")">Success</option>
+            <option value="Failed" selected="@(Model.Result == "Failed")">Failed</option>
+            <option value="Denied" selected="@(Model.Result == "Denied")">Denied</option>
+        </select>
+    </div>
+    <div class="form-group" style="margin:0">
+        <label>Từ ngày</label>
+        <input type="date" name="fromDate" class="form-control" value="@(Model.FromDate?.ToString("yyyy-MM-dd"))" />
+    </div>
+    <div class="form-group" style="margin:0">
+        <label>Đến ngày</label>
+        <input type="date" name="toDate" class="form-control" value="@(Model.ToDate?.ToString("yyyy-MM-dd"))" />
+    </div>
+    <button class="btn" type="submit">Lọc</button>
+</form>
+
+@if (!Model.Logs.Any())
 {
-    <div class="warning-box">Chưa có log nào. Thực hiện các thao tác Create/Edit/Delete để tạo log.</div>
+    <div class="warning-box">Không tìm thấy log phù hợp.</div>
 }
 else
 {
+    <p class="page-description" style="margin-bottom:12px">Hiển thị <strong>@Model.Logs.Count</strong> log (tối đa 200).</p>
     <table class="table">
         <thead>
-            <tr><th>Thời gian</th><th>Level</th><th>Message</th></tr>
+            <tr><th>Thời gian</th><th>Action</th><th>Entity</th><th>User</th><th>IP</th><th>Result</th><th>Note</th></tr>
         </thead>
         <tbody>
-            @foreach (var log in Model)
+            @foreach (var log in Model.Logs)
             {
-                <tr style="color: @(log.Level == "Warning" ? "#b45309" : log.Level == "Error" ? "#dc2626" : "inherit")">
-                    <td><code>@log.Time</code></td>
-                    <td>@log.Level</td>
-                    <td>@log.Message</td>
+                <tr>
+                    <td>@log.CreatedAtText</td>
+                    <td><code>@log.Action</code></td>
+                    <td>@log.EntityName #@log.EntityId</td>
+                    <td>@log.UserName</td>
+                    <td>@log.IpAddress</td>
+                    <td><span class="@log.ResultClass">@log.Result</span></td>
+                    <td>@log.Note</td>
                 </tr>
             }
         </tbody>

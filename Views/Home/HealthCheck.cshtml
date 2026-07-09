@@ -1,40 +1,14 @@
-@{
-    ViewData["Title"] = "Health Check";
-}
+@{ ViewData["Title"] = "Health Check"; }
 
 <div class="page-header">
-    <h2 class="page-title">🩺 Health Check</h2>
+    <h2 class="page-title">Health Check UI</h2>
 </div>
 
-<div id="health-result">Đang kiểm tra...</div>
+<div id="health-result" class="info-box">Đang kiểm tra...</div>
 
 <script>
-fetch('/health/ready')
-    .then(r => r.json())
-    .then(data => {
-        const color = data.status === 'Healthy' ? '#16a34a' : '#dc2626';
-        let html = `<table class="table">
-            <thead><tr><th>Check</th><th>Status</th><th>Description</th></tr></thead>
-            <tbody>`;
-        
-        data.checks.forEach(c => {
-            const bg = c.status === 'Healthy' ? '#dcfce7' : '#fee2e2';
-            const tc = c.status === 'Healthy' ? '#16a34a' : '#dc2626';
-            html += `<tr>
-                <td>${c.name}</td>
-                <td><span class="badge" style="background:${bg};color:${tc}">${c.status}</span></td>
-                <td>${c.description}</td>
-            </tr>`;
-        });
-
-        html += `<tr>
-            <td><strong>Overall Status</strong></td>
-            <td><span class="badge" style="background:${color === '#16a34a' ? '#dcfce7' : '#fee2e2'};color:${color}">
-                ${data.status}
-            </span></td>
-            <td>Total: ${data.totalDuration}</td>
-        </tr></tbody></table>`;
-
-        document.getElementById('health-result').innerHTML = html;
-    });
+fetch('/health/ready').then(() => {
+    document.getElementById('health-result').outerHTML =
+        '<iframe src="/health/ready" style="width:100%;height:400px;border:1px solid #e2e8f0;border-radius:10px"></iframe>';
+});
 </script>

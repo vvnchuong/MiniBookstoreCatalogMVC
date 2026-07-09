@@ -4,11 +4,15 @@
 <div class="page-header">
     <div>
         <h2 class="page-title">Danh Sách Sách</h2>
+        <p class="page-description">Chỉ hiển thị sách chưa bị xóa.</p>
     </div>
     <div class="header-actions">
         <a asp-action="Search" class="btn btn-secondary">Tìm kiếm</a>
-        <a asp-action="Trash" class="btn btn-secondary">Trash</a>
-        <a asp-action="Create" class="btn">+ Thêm sách</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Trash" class="btn btn-secondary">Trash</a>
+            <a asp-action="Create" class="btn">+ Thêm sách</a>
+        }
     </div>
 </div>
 
@@ -39,9 +43,15 @@
                 <td>@b.CreatedAt.ToString("dd/MM/yyyy")</td>
                 <td>
                     <a asp-action="Detail" asp-route-id="@b.Id" class="btn btn-sm btn-light">Chi tiết</a>
-                    <a asp-action="Edit" asp-route-id="@b.Id" class="btn btn-sm btn-secondary">Sửa</a>
-                    <a asp-action="AdjustStock" asp-route-id="@b.Id" class="btn btn-sm btn-light">±Kho</a>
-                    <a asp-action="Delete" asp-route-id="@b.Id" class="btn btn-sm btn-danger">Xóa</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@b.Id" class="btn btn-sm btn-secondary">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@b.Id" class="btn btn-sm btn-danger">Xóa</a>
+                    }
+                    @if (User.IsInRole("Admin") || User.IsInRole("Staff"))
+                    {
+                        <a asp-action="AdjustStock" asp-route-id="@b.Id" class="btn btn-sm btn-light">±Kho</a>
+                    }
                 </td>
             </tr>
         }

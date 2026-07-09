@@ -3,9 +3,9 @@
     var code = ViewData["StatusCode"];
 }
 
-<div class="page-header">
-    <h2 class="page-title">Lỗi @code</h2>
-    <p class="page-description">
+<div class="form-box" style="max-width:480px;margin:60px auto;text-align:center">
+    <h2>Lỗi @code</h2>
+    <p class="page-description" style="margin:12px 0">
         @if (code?.ToString() == "404")
         {
             <span>Trang không tồn tại.</span>

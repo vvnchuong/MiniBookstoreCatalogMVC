@@ -1,32 +1,16 @@
 @model List<GenreListItemViewModel>
-@{ ViewData["Title"] = "Thể loại sách"; }
+@{ ViewData["Title"] = "Thể loại"; }
 
-<div class="page-header">
-    <div>
-        <h2 class="page-title">Thể Loại Sách</h2>
-    </div>
-</div>
+<div class="page-header"><h2 class="page-title">📂 Thể Loại Sách</h2></div>
 
-<div class="genre-grid">
+<div class="book-grid">
     @foreach (var g in Model)
     {
-        <div class="genre-card">
-            <h3>@g.Name</h3>
-            <p>@g.Description</p>
-            <div class="genre-stats">
-                <div class="stat-item">
-                    <div class="stat-num">@g.BookCount</div>
-                    <div class="stat-lbl">Đầu sách</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-num">@g.TotalStock</div>
-                    <div class="stat-lbl">Tổng tồn kho</div>
-                </div>
-            </div>
-            <a asp-controller="Books" asp-action="Filter" asp-route-genreId="@g.Id"
-               class="btn btn-light" style="margin-top:12px;width:100%;text-align:center">
-                Xem sách →
-            </a>
+        <div class="book-card">
+            <h3 class="book-title">@g.Name</h3>
+            <p class="book-meta">@g.Description</p>
+            <p class="book-meta">@g.BookCount đầu sách — @g.TotalStock cuốn</p>
+            <a asp-controller="Books" asp-action="Filter" asp-route-genreId="@g.Id" class="btn btn-light">Xem sách →</a>
         </div>
     }
 </div>

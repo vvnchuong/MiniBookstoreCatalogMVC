@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using BookstoreCatalog.Mvc.Data;
+using BookstoreCatalog.Mvc.Services;
 using BookstoreCatalog.Mvc.ViewModels;
 
 namespace BookstoreCatalog.Mvc.Controllers;
@@ -8,12 +9,12 @@ namespace BookstoreCatalog.Mvc.Controllers;
 public class HomeController : Controller
 {
     private readonly AppDbContext _context;
-    private readonly ILogger<HomeController> _logger;
+    private readonly IAuditLogService _auditLogService;
 
-    public HomeController(AppDbContext context, ILogger<HomeController> logger)
+    public HomeController(AppDbContext context, IAuditLogService auditLogService)
     {
         _context = context;
-        _logger = logger;
+        _auditLogService = auditLogService;
     }
 
     public async Task<IActionResult> Index()
@@ -32,8 +33,16 @@ public class HomeController : Controller
             TotalGenres = await _context.Genres.CountAsync()
         };
 
+        if (User.IsInRole("Admin"))
+        {
+            ViewBag.SecurityStats = await _auditLogService.GetSecurityStatsAsync();
+        }
+
         return View(vm);
     }
+
+    public IActionResult HealthCheck() => View();
+    public IActionResult ApiError() => View();
 
     public IActionResult Error() => View();
 
@@ -42,7 +51,4 @@ public class HomeController : Controller
         ViewData["StatusCode"] = code;
         return View();
     }
-
-    public IActionResult HealthCheck() => View();
-    public IActionResult ApiError() => View();
 }

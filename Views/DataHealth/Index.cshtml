@@ -1,32 +1,33 @@
 @model DataHealthViewModel
 @{ ViewData["Title"] = "Data Health"; }
 
-<div class="page-header">
-    <div>
-        <h2 class="page-title">Data Health</h2>
-    </div>
+<div class="page-header"><h2 class="page-title">Data Health</h2></div>
+
+<div class="stats-grid">
+    <div class="stat-card"><div class="stat-number">@Model.TotalBooks</div><div class="stat-label">Tổng sách</div></div>
+    <div class="stat-card"><div class="stat-number">@Model.TotalGenres</div><div class="stat-label">Thể loại</div></div>
+    <div class="stat-card"><div class="stat-number">@Model.TotalSales</div><div class="stat-label">Giao dịch</div></div>
+    <div class="stat-card" style="border-top-color:#f59e0b"><div class="stat-number">@Model.LowStockCount</div><div class="stat-label">Cần nhập thêm</div></div>
+    <div class="stat-card" style="border-top-color:#ef4444"><div class="stat-number">@Model.OutOfStockCount</div><div class="stat-label">Hết hàng</div></div>
 </div>
 
-<div class="health-grid">
-    <div class="health-card">
-        <h4>Options Pattern</h4>
-        <table class="table table-sm">
-            <tr><th>AppName</th><td>@Model.AppName</td></tr>
-            <tr><th>SupportEmail</th><td>@Model.SupportEmail</td></tr>
-            <tr><th>EnableSeedData</th><td>@Model.SeedDataEnabled</td></tr>
-            <tr><th>LowStockThreshold</th><td><strong>@Model.LowStockThreshold cuốn</strong></td></tr>
-        </table>
-    </div>
+<div class="form-box" style="margin-top:20px">
+    <h4>⚙️ Options Pattern</h4>
+    <table class="table table-sm" style="margin-top:10px">
+        <tr><th>AppName</th><td>@Model.AppName</td></tr>
+        <tr><th>SupportEmail</th><td>@Model.SupportEmail</td></tr>
+        <tr><th>LowStockThreshold</th><td>@Model.LowStockThreshold cuốn</td></tr>
+        <tr><th>SeedDataEnabled</th><td>@Model.SeedDataEnabled</td></tr>
+    </table>
+</div>
 
-    <div class="health-card">
-        <h4>Seed Data</h4>
-        <table class="table table-sm">
-            <tr><th>Genres</th><td>@Model.TotalGenres thể loại</td></tr>
-            <tr><th>Books</th><td>@Model.TotalBooks đầu sách</td></tr>
-            <tr><th>Sales</th><td>@Model.TotalSales giao dịch</td></tr>
-            <tr><th>Hết hàng</th><td>@Model.OutOfStockCount đầu sách</td></tr>
-            <tr><th>Cần nhập thêm</th><td>@Model.LowStockCount đầu sách (≤ @Model.LowStockThreshold cuốn)</td></tr>
-        </table>
-    </div>
+<div class="form-box" style="margin-top:20px">
+    <h4>📡 Tracking vs AsNoTracking</h4>
+    <p style="margin-top:10px;font-size:0.88rem">@Model.NoTrackingDemoResult</p>
+    <p style="margin-top:8px;font-size:0.88rem">@Model.TrackingDemoResult</p>
+</div>
 
+<div class="form-box" style="margin-top:20px">
+    <h4>⚡ Transaction</h4>
+    <p style="margin-top:10px;font-size:0.88rem">@Model.TransactionStatus</p>
 </div>

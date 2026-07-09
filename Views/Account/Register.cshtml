@@ -1,0 +1,41 @@
+@model RegisterViewModel
+@{ ViewData["Title"] = "Đăng ký"; }
+
+<div class="form-box" style="max-width:480px;margin:0 auto">
+    <form asp-controller="Account" asp-action="Register" method="post">
+        @Html.AntiForgeryToken()
+        <h2 style="margin-top:0">Đăng Ký Tài Khoản</h2>
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="form-group">
+            <label asp-for="FullName"></label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword" class="form-control" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <button class="btn" type="submit">Đăng ký</button>
+
+        <p style="margin-top:16px;font-size:0.88rem">
+            Đã có tài khoản? <a asp-controller="Account" asp-action="Login">Đăng nhập</a>
+        </p>
+    </form>
+</div>

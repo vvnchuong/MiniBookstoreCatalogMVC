@@ -1,28 +1,36 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using BookstoreCatalog.Mvc.Services;
 using BookstoreCatalog.Mvc.ViewModels;
 
 namespace BookstoreCatalog.Mvc.Controllers;
 
+[Authorize(Policy = "CanViewBook")]
 public class BooksController : Controller
 {
     private readonly IBookService _bookService;
     private readonly ILogger<BooksController> _logger;
+    private readonly IFileUploadService _fileUploadService;
+    private readonly IAuditLogService _auditLogService;
 
-    public BooksController(IBookService bookService, ILogger<BooksController> logger)
+    public BooksController(
+        IBookService bookService,
+        ILogger<BooksController> logger,
+        IFileUploadService fileUploadService,
+        IAuditLogService auditLogService)
     {
         _bookService = bookService;
         _logger = logger;
+        _fileUploadService = fileUploadService;
+        _auditLogService = auditLogService;
     }
 
-    // GET /Books
     public async Task<IActionResult> Index()
     {
         var books = await _bookService.GetActiveListAsync();
         return View(books);
     }
 
-    // GET /Books/Detail/{id}
     public async Task<IActionResult> Detail(int id)
     {
         var book = await _bookService.GetDetailAsync(id);
@@ -34,18 +42,15 @@ public class BooksController : Controller
         return View(book);
     }
 
-    // GET /Books/Create
+    [Authorize(Policy = "CanManageBook")]
     [HttpGet]
     public async Task<IActionResult> Create()
     {
-        var model = new BookCreateViewModel
-        {
-            Genres = await _bookService.GetGenresForSelectAsync()
-        };
+        var model = new BookCreateViewModel { Genres = await _bookService.GetGenresForSelectAsync() };
         return View(model);
     }
 
-    // POST /Books/Create
+    [Authorize(Policy = "CanManageBook")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(BookCreateViewModel model)
@@ -64,11 +69,12 @@ public class BooksController : Controller
             return View(model);
         }
 
+        await _auditLogService.LogAsync("CreateBook", "Book", model.BookCode, "Success");
         TempData["SuccessMessage"] = $"Đã thêm sách \"{model.Title}\" thành công!";
         return RedirectToAction(nameof(Index));
     }
 
-    // GET /Books/Edit/{id}
+    [Authorize(Policy = "CanManageBook")]
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
@@ -77,22 +83,33 @@ public class BooksController : Controller
         return View(model);
     }
 
-    // POST /Books/Edit/{id}
+    [Authorize(Policy = "CanManageBook")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, BookEditViewModel model)
     {
         if (id != model.Id) return BadRequest();
 
+        if (!ModelState.IsValid)
+        {
+            model.Genres = await _bookService.GetGenresForSelectAsync();
+            return View(model);
+        }
+
         var (success, error) = await _bookService.EditAsync(id, model);
-        TempData["SuccessMessage"] = success ? "Sửa thành công" : "LỖI: " + error;
-        if (success) return RedirectToAction(nameof(Index));
+        if (!success)
+        {
+            ModelState.AddModelError("", error);
+            model.Genres = await _bookService.GetGenresForSelectAsync();
+            return View(model);
+        }
 
-        model.Genres = await _bookService.GetGenresForSelectAsync();
-        return View(model);
-}
+        await _auditLogService.LogAsync("EditBook", "Book", id.ToString(), "Success");
+        TempData["SuccessMessage"] = "Đã cập nhật sách thành công!";
+        return RedirectToAction(nameof(Index));
+    }
 
-    // GET /Books/Delete/{id}
+    [Authorize(Policy = "CanManageBook")]
     [HttpGet]
     public async Task<IActionResult> Delete(int id)
     {
@@ -101,7 +118,7 @@ public class BooksController : Controller
         return View(model);
     }
 
-    // POST /Books/Delete/{id} — soft delete
+    [Authorize(Policy = "CanManageBook")]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
@@ -109,18 +126,19 @@ public class BooksController : Controller
         var result = await _bookService.SoftDeleteAsync(id);
         if (!result) return NotFound();
 
+        await _auditLogService.LogAsync("SoftDeleteBook", "Book", id.ToString(), "Success");
         TempData["SuccessMessage"] = "Đã xóa sách (có thể khôi phục trong Trash).";
         return RedirectToAction(nameof(Index));
     }
 
-    // GET /Books/Trash
+    [Authorize(Policy = "CanManageBook")]
     public async Task<IActionResult> Trash()
     {
         var books = await _bookService.GetTrashAsync();
         return View(books);
     }
 
-    // POST /Books/Restore/{id}
+    [Authorize(Policy = "CanManageBook")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Restore(int id)
@@ -128,11 +146,11 @@ public class BooksController : Controller
         var result = await _bookService.RestoreAsync(id);
         if (!result) return NotFound();
 
+        await _auditLogService.LogAsync("RestoreBook", "Book", id.ToString(), "Success");
         TempData["SuccessMessage"] = "Đã khôi phục sách thành công!";
         return RedirectToAction(nameof(Trash));
     }
 
-    // GET /Books/Search?keyword=...&stockStatus=... — Feature 1
     [HttpGet]
     public async Task<IActionResult> Search(string? keyword, string? stockStatus)
     {
@@ -140,7 +158,7 @@ public class BooksController : Controller
         return View(result);
     }
 
-    // GET /Books/AdjustStock/{id} — Feature 2
+    [Authorize(Policy = "CanAdjustStock")]
     [HttpGet]
     public async Task<IActionResult> AdjustStock(int id)
     {
@@ -149,12 +167,16 @@ public class BooksController : Controller
         return View(model);
     }
 
-    // POST /Books/AdjustStock/{id} — Feature 2
+    [Authorize(Policy = "CanAdjustStock")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AdjustStock(int id, BookAdjustStockViewModel model)
     {
         var (success, error) = await _bookService.AdjustStockAsync(id, model);
+
+        await _auditLogService.LogAsync("AdjustStock", "Book", id.ToString(),
+            success ? "Success" : "Failed", success ? null : error);
+
         if (!success)
         {
             ModelState.AddModelError("", error);
@@ -167,5 +189,62 @@ public class BooksController : Controller
 
         TempData["SuccessMessage"] = "Đã điều chỉnh tồn kho thành công!";
         return RedirectToAction(nameof(Index));
+    }
+
+    [Authorize(Policy = "CanUploadBookImage")]
+    [HttpGet]
+    public async Task<IActionResult> UploadImage(int id)
+    {
+        var book = await _bookService.GetDetailAsync(id);
+        if (book == null) return NotFound();
+
+        return View(new BookUploadImageViewModel
+        {
+            Id = book.Id, BookCode = book.BookCode, Title = book.Title, CurrentImageUrl = book.ImageUrl
+        });
+    }
+
+    [Authorize(Policy = "CanUploadBookImage")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UploadImage(int id, IFormFile imageFile)
+    {
+        var book = await _bookService.GetDetailAsync(id);
+        if (book == null) return NotFound();
+
+        try
+        {
+            var newImageUrl = await _fileUploadService.SaveBookImageAsync(imageFile);
+
+            var oldImageUrl = book.ImageUrl;
+            var updated = await _bookService.UpdateImageUrlAsync(id, newImageUrl);
+
+            if (!updated)
+            {
+                _fileUploadService.DeleteBookImage(newImageUrl);
+                throw new InvalidOperationException("Không thể cập nhật database.");
+            }
+
+            _fileUploadService.DeleteBookImage(oldImageUrl);
+
+            await _auditLogService.LogAsync("UploadBookImage", "Book", id.ToString(), "Success");
+            TempData["SuccessMessage"] = "Đã cập nhật ảnh bìa sách!";
+            return RedirectToAction(nameof(Detail), new { id });
+        }
+        catch (InvalidOperationException ex)
+        {
+            await _auditLogService.LogAsync("UploadBookImage", "Book", id.ToString(), "Failed", ex.Message);
+            ModelState.AddModelError("", ex.Message);
+            return View(new BookUploadImageViewModel
+            {
+                Id = book.Id, BookCode = book.BookCode, Title = book.Title, CurrentImageUrl = book.ImageUrl
+            });
+        }
+    }
+
+    public async Task<IActionResult> Filter(int? genreId, decimal? minPrice, decimal? maxPrice)
+    {
+        var result = await _bookService.FilterBooksAsync(genreId, minPrice, maxPrice);
+        return View(result);
     }
 }

@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using BookstoreCatalog.Mvc.Models;
 
 namespace BookstoreCatalog.Mvc.Data;
 
-public class AppDbContext : DbContext
+public class AppDbContext : IdentityDbContext<ApplicationUser>
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
@@ -11,9 +13,12 @@ public class AppDbContext : DbContext
     public DbSet<Book> Books => Set<Book>();
     public DbSet<Sale> Sales => Set<Sale>();
     public DbSet<SaleItem> SaleItems => Set<SaleItem>();
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+
         // ===== Genre =====
         modelBuilder.Entity<Genre>(entity =>
         {
@@ -28,19 +33,16 @@ public class AppDbContext : DbContext
         {
             entity.ToTable("Books");
             entity.HasKey(b => b.Id);
-
-            // BookCode unique index
             entity.HasIndex(b => b.BookCode).IsUnique();
             entity.Property(b => b.BookCode).IsRequired().HasMaxLength(20);
-
             entity.Property(b => b.Isbn).HasMaxLength(30);
             entity.Property(b => b.Title).IsRequired().HasMaxLength(200);
             entity.Property(b => b.Author).IsRequired().HasMaxLength(100);
             entity.Property(b => b.Publisher).HasMaxLength(150);
             entity.Property(b => b.Price).HasColumnType("decimal(18,2)");
             entity.Property(b => b.Description).HasMaxLength(500);
+            entity.Property(b => b.ImageUrl).HasMaxLength(300);
 
-            // Global query filter — tự động lọc IsDeleted=false
             entity.HasQueryFilter(b => !b.IsDeleted);
 
             entity.HasOne(b => b.Genre)
@@ -67,6 +69,18 @@ public class AppDbContext : DbContext
             entity.Property(si => si.UnitPrice).HasColumnType("decimal(18,2)");
             entity.HasOne(si => si.Sale).WithMany(s => s.SaleItems).HasForeignKey(si => si.SaleId);
             entity.HasOne(si => si.Book).WithMany(b => b.SaleItems).HasForeignKey(si => si.BookId);
+        });
+
+        // ===== AuditLog =====
+        modelBuilder.Entity<AuditLog>(entity =>
+        {
+            entity.ToTable("AuditLogs");
+            entity.HasKey(a => a.Id);
+            entity.Property(a => a.Action).IsRequired().HasMaxLength(50);
+            entity.Property(a => a.EntityName).HasMaxLength(50);
+            entity.Property(a => a.UserName).HasMaxLength(100);
+            entity.Property(a => a.IpAddress).HasMaxLength(50);
+            entity.Property(a => a.Result).HasMaxLength(20);
         });
 
         // ===== SEED DATA =====

@@ -1,29 +1,19 @@
 @model BookDeleteViewModel
-@{ ViewData["Title"] = "Xác nhận xóa sách"; }
+@{ ViewData["Title"] = "Xác nhận xóa"; }
 
-<div class="page-header">
-    <div>
-        <h2 class="page-title">Xác Nhận Xóa Sách</h2>
-    </div>
-</div>
+<div class="page-header"><h2 class="page-title">Xác Nhận Xóa Sách</h2></div>
 
 <div class="form-box" style="max-width:480px">
-    <div class="warning-box" style="margin-bottom:20px">
-        Bạn có chắc muốn xóa sách này?
-    </div>
-
+    <div class="warning-box" style="margin-bottom:20px">Sách sẽ bị xóa mềm — có thể khôi phục trong Trash.</div>
     <table class="table table-bordered" style="margin-bottom:20px">
         <tr><th>Mã sách</th><td><code>@Model.BookCode</code></td></tr>
         <tr><th>Tên sách</th><td><strong>@Model.Title</strong></td></tr>
         <tr><th>Tác giả</th><td>@Model.Author</td></tr>
         <tr><th>Giá bán</th><td>@Model.PriceText</td></tr>
     </table>
-
     <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
         @Html.AntiForgeryToken()
-        <div style="display:flex;gap:10px">
-            <button class="btn btn-danger" type="submit">Xác nhận xóa</button>
-            <a class="btn btn-light" asp-action="Index">Hủy</a>
-        </div>
+        <button class="btn btn-danger" type="submit">Xác nhận xóa</button>
+        <a class="btn btn-light" asp-action="Index">Hủy</a>
     </form>
 </div>

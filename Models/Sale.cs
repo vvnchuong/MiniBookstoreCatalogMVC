@@ -8,6 +8,5 @@ public class Sale
     public string CustomerName { get; set; } = string.Empty;
     public decimal TotalAmount { get; set; }
     public string Note { get; set; } = string.Empty;
-    
     public ICollection<SaleItem> SaleItems { get; set; } = new List<SaleItem>();
 }

@@ -2,9 +2,7 @@
 @{ ViewData["Title"] = "Thêm sách mới"; }
 
 <div class="page-header">
-    <div>
-        <h2 class="page-title">+ Thêm Sách Mới</h2>
-    </div>
+    <h2 class="page-title">+ Thêm Sách Mới</h2>
     <a asp-action="Index" class="btn btn-light">← Danh sách</a>
 </div>
 
@@ -13,78 +11,35 @@
         @Html.AntiForgeryToken()
         <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
 
-        <div class="form-group">
-            <label asp-for="BookCode"></label>
-            <input asp-for="BookCode" class="form-control" placeholder="Ví dụ: BOOK-009" />
-            <span asp-validation-for="BookCode" class="text-danger"></span>
-        </div>
-
-        <div class="form-group">
-            <label asp-for="Title"></label>
-            <input asp-for="Title" class="form-control" placeholder="Tên sách" />
-            <span asp-validation-for="Title" class="text-danger"></span>
-        </div>
-
-        <div class="form-group">
-            <label asp-for="Author"></label>
-            <input asp-for="Author" class="form-control" placeholder="Tên tác giả" />
-            <span asp-validation-for="Author" class="text-danger"></span>
-        </div>
-
-        <div class="form-group">
-            <label asp-for="Publisher"></label>
-            <input asp-for="Publisher" class="form-control" />
-            <span asp-validation-for="Publisher" class="text-danger"></span>
-        </div>
+        <div class="form-group"><label asp-for="BookCode"></label><input asp-for="BookCode" class="form-control" placeholder="BOOK-009" /><span asp-validation-for="BookCode" class="text-danger"></span></div>
+        <div class="form-group"><label asp-for="Title"></label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger"></span></div>
+        <div class="form-group"><label asp-for="Author"></label><input asp-for="Author" class="form-control" /><span asp-validation-for="Author" class="text-danger"></span></div>
+        <div class="form-group"><label asp-for="Publisher"></label><input asp-for="Publisher" class="form-control" /><span asp-validation-for="Publisher" class="text-danger"></span></div>
 
         <div class="form-group">
             <label asp-for="GenreId"></label>
             <select asp-for="GenreId" class="form-control">
                 <option value="">-- Chọn thể loại --</option>
-                @foreach (var g in Model.Genres)
-                {
-                    <option value="@g.Id">@g.Name</option>
-                }
+                @foreach (var g in Model.Genres) { <option value="@g.Id">@g.Name</option> }
             </select>
             <span asp-validation-for="GenreId" class="text-danger"></span>
         </div>
 
-        <div class="form-group">
-            <label asp-for="Price"></label>
-            <input asp-for="Price" class="form-control" placeholder="Ví dụ: 120000" />
-            <span asp-validation-for="Price" class="text-danger"></span>
-        </div>
+        <div class="form-group"><label asp-for="Price"></label><input asp-for="Price" class="form-control" /><span asp-validation-for="Price" class="text-danger"></span></div>
+        <div class="form-group"><label asp-for="Stock"></label><input asp-for="Stock" class="form-control" /></div>
+        <div class="form-group"><label asp-for="MinStock"></label><input asp-for="MinStock" class="form-control" /></div>
+        <div class="form-group"><label asp-for="Description"></label><textarea asp-for="Description" class="form-control" rows="3"></textarea></div>
 
-        <div class="form-group">
-            <label asp-for="Stock"></label>
-            <input asp-for="Stock" class="form-control" />
-            <span asp-validation-for="Stock" class="text-danger"></span>
-        </div>
-
-        <div class="form-group">
-            <label asp-for="MinStock"></label>
-            <input asp-for="MinStock" class="form-control" />
-        </div>
-
-        <div class="form-group">
-            <label asp-for="Description"></label>
-            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
-        </div>
-
-        <div style="display:flex;gap:10px">
-            <button class="btn" type="submit">Thêm sách</button>
-            <a class="btn btn-secondary" asp-action="Index">Hủy</a>
-        </div>
+        <button class="btn" type="submit">Thêm sách</button>
+        <a class="btn btn-secondary" asp-action="Index">Hủy</a>
     </form>
 
     <div class="form-hint-box">
-        <h4>Quy tắc validation</h4>
+        <h4>Quy tắc</h4>
         <ul>
-            <li>BookCode: chữ IN HOA, số, dấu - (ví dụ: BOOK-009)</li>
-            <li>BookCode phải duy nhất trong toàn hệ thống</li>
-            <li>Tên sách: 3–200 ký tự, bắt buộc</li>
+            <li>BookCode: chữ IN HOA, số, dấu -</li>
+            <li>BookCode phải duy nhất</li>
             <li>Giá bán: 1.000 – 10.000.000 VND</li>
-            <li>Tồn kho: không âm</li>
         </ul>
     </div>
 </div>

@@ -1,0 +1,46 @@
+@model LoginViewModel
+@{ ViewData["Title"] = "Đăng nhập"; }
+
+<div class="form-layout" style="max-width:900px;margin:0 auto">
+    <form class="form-box" asp-controller="Account" asp-action="Login"
+          asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+        @Html.AntiForgeryToken()
+        <h2 style="margin-top:0">Đăng Nhập</h2>
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" placeholder="admin@bookstore.test" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input asp-for="RememberMe" /> Ghi nhớ đăng nhập
+            </label>
+        </div>
+
+        <button class="btn" type="submit">Đăng nhập</button>
+
+        <p style="margin-top:16px;font-size:0.88rem">
+            Chưa có tài khoản? <a asp-controller="Account" asp-action="Register">Đăng ký</a>
+        </p>
+    </form>
+
+    @* <div class="form-hint-box">
+        <h4>🧪 Tài khoản demo</h4>
+        <table class="table table-sm">
+            <tr><th>Role</th><th>Email</th><th>Password</th></tr>
+            <tr><td>Admin</td><td>admin@bookstore.test</td><td>Admin@123</td></tr>
+            <tr><td>Staff</td><td>staff@bookstore.test</td><td>Staff@123</td></tr>
+            <tr><td>User</td><td>user@bookstore.test</td><td>User@123</td></tr>
+        </table>
+    </div> *@
+</div>

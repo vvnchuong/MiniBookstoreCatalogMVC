@@ -2,7 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace BookstoreCatalog.Mvc.ViewModels;
 
-// ===== LIST =====
+// ===================== BOOK =====================
+
 public class BookListItemViewModel
 {
     public int Id { get; set; }
@@ -19,7 +20,6 @@ public class BookListItemViewModel
     public string StockStatusClass => Stock <= 0 ? "badge badge-danger" : Stock <= MinStock ? "badge badge-warning" : "badge badge-success";
 }
 
-// ===== DETAIL =====
 public class BookDetailViewModel
 {
     public int Id { get; set; }
@@ -33,6 +33,7 @@ public class BookDetailViewModel
     public int Stock { get; set; }
     public int MinStock { get; set; }
     public string? Description { get; set; }
+    public string? ImageUrl { get; set; }
     public DateTime PublishedDate { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
@@ -42,7 +43,6 @@ public class BookDetailViewModel
     public string UpdatedAtText => UpdatedAt?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa cập nhật";
 }
 
-// ===== CREATE =====
 public class BookCreateViewModel
 {
     [Required(ErrorMessage = "Mã sách không được để trống")]
@@ -86,18 +86,14 @@ public class BookCreateViewModel
     [Display(Name = "Thể loại")]
     public int GenreId { get; set; }
 
-    // Dùng để render dropdown
     public List<GenreSelectItemViewModel> Genres { get; set; } = new();
 }
 
-// ===== EDIT =====
 public class BookEditViewModel : BookCreateViewModel
 {
     public int Id { get; set; }
-    public string? RowVersion { get; set; }  // thêm dấu ?
 }
 
-// ===== DELETE CONFIRMATION =====
 public class BookDeleteViewModel
 {
     public int Id { get; set; }
@@ -107,7 +103,6 @@ public class BookDeleteViewModel
     public string PriceText { get; set; } = "";
 }
 
-// ===== TRASH =====
 public class BookTrashItemViewModel
 {
     public int Id { get; set; }
@@ -118,15 +113,13 @@ public class BookTrashItemViewModel
     public string DeletedAtText => DeletedAt?.ToString("dd/MM/yyyy HH:mm") ?? "N/A";
 }
 
-// ===== SEARCH (Feature 1) =====
 public class BookSearchViewModel
 {
     public string? Keyword { get; set; }
-    public string? StockStatus { get; set; }  // "low", "out", "ok"
+    public string? StockStatus { get; set; }
     public List<BookListItemViewModel> Books { get; set; } = new();
 }
 
-// ===== ADJUST STOCK (Feature 2) =====
 public class BookAdjustStockViewModel
 {
     public int Id { get; set; }
@@ -137,24 +130,27 @@ public class BookAdjustStockViewModel
     [Range(-9999, 9999, ErrorMessage = "Số lượng điều chỉnh từ -9999 đến 9999")]
     [Display(Name = "Điều chỉnh số lượng (+ thêm / - bớt)")]
     public int Adjustment { get; set; }
-
-    public string? RowVersion { get; set; }  // thêm dấu ?
 }
 
-// ===== DASHBOARD =====
-public class DashboardViewModel
+public class BookUploadImageViewModel
 {
-    public int TotalBooks { get; set; }
-    public int ActiveBooks { get; set; }
-    public int DeletedBooks { get; set; }
-    public int LowStockBooks { get; set; }
-    public int OutOfStockBooks { get; set; }
-    public int TotalSales { get; set; }
-    public int TodaySales { get; set; }
-    public int TotalGenres { get; set; }
+    public int Id { get; set; }
+    public string BookCode { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string? CurrentImageUrl { get; set; }
 }
 
-// ===== GENRE SELECT =====
+public class BookFilterViewModel
+{
+    public int? GenreId { get; set; }
+    public decimal? MinPrice { get; set; }
+    public decimal? MaxPrice { get; set; }
+    public List<BookListItemViewModel> Books { get; set; } = new();
+    public List<GenreListItemViewModel> Genres { get; set; } = new();
+}
+
+// ===================== GENRE =====================
+
 public class GenreSelectItemViewModel
 {
     public int Id { get; set; }
@@ -169,6 +165,8 @@ public class GenreListItemViewModel
     public int BookCount { get; set; }
     public int TotalStock { get; set; }
 }
+
+// ===================== SALE =====================
 
 public class SaleCreateViewModel
 {
@@ -204,6 +202,20 @@ public class SaleHistoryViewModel
     public string CreatedAtText => CreatedAt.ToString("dd/MM/yyyy HH:mm");
 }
 
+// ===================== DASHBOARD =====================
+
+public class DashboardViewModel
+{
+    public int TotalBooks { get; set; }
+    public int ActiveBooks { get; set; }
+    public int DeletedBooks { get; set; }
+    public int LowStockBooks { get; set; }
+    public int OutOfStockBooks { get; set; }
+    public int TotalSales { get; set; }
+    public int TodaySales { get; set; }
+    public int TotalGenres { get; set; }
+}
+
 public class DataHealthViewModel
 {
     public int TotalBooks { get; set; }
@@ -220,11 +232,81 @@ public class DataHealthViewModel
     public string TransactionStatus { get; set; } = "";
 }
 
-public class BookFilterViewModel
+// ===================== ACCOUNT (Lab06) =====================
+
+public class LoginViewModel
 {
-    public int? GenreId { get; set; }
-    public decimal? MinPrice { get; set; }
-    public decimal? MaxPrice { get; set; }
-    public List<BookListItemViewModel> Books { get; set; } = new();
-    public List<GenreListItemViewModel> Genres { get; set; } = new();
+    [Required(ErrorMessage = "Email không được để trống")]
+    [EmailAddress(ErrorMessage = "Email không hợp lệ")]
+    public string Email { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Mật khẩu không được để trống")]
+    [DataType(DataType.Password)]
+    public string Password { get; set; } = string.Empty;
+
+    [Display(Name = "Ghi nhớ đăng nhập")]
+    public bool RememberMe { get; set; }
+}
+
+public class RegisterViewModel
+{
+    [Required(ErrorMessage = "Họ tên không được để trống")]
+    [StringLength(100)]
+    [Display(Name = "Họ và tên")]
+    public string FullName { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Email không được để trống")]
+    [EmailAddress(ErrorMessage = "Email không hợp lệ")]
+    public string Email { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Mật khẩu không được để trống")]
+    [StringLength(100, MinimumLength = 6, ErrorMessage = "Mật khẩu tối thiểu 6 ký tự")]
+    [DataType(DataType.Password)]
+    public string Password { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Vui lòng xác nhận mật khẩu")]
+    [DataType(DataType.Password)]
+    [Compare(nameof(Password), ErrorMessage = "Mật khẩu xác nhận không khớp")]
+    [Display(Name = "Xác nhận mật khẩu")]
+    public string ConfirmPassword { get; set; } = string.Empty;
+}
+
+// ===================== AUDIT LOG (Lab06) =====================
+
+public class AuditLogListItemViewModel
+{
+    public int Id { get; set; }
+    public string Action { get; set; } = "";
+    public string EntityName { get; set; } = "";
+    public string? EntityId { get; set; }
+    public string? UserName { get; set; }
+    public string? IpAddress { get; set; }
+    public string Result { get; set; } = "";
+    public string? Note { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public string CreatedAtText => CreatedAt.ToString("dd/MM/yyyy HH:mm:ss");
+    public string ResultClass => Result switch
+    {
+        "Success" => "badge badge-success",
+        "Failed" => "badge badge-danger",
+        "Denied" => "badge badge-warning",
+        _ => "badge"
+    };
+}
+
+public class AuditLogSearchViewModel
+{
+    public string? UserName { get; set; }
+    public string? Action { get; set; }
+    public string? Result { get; set; }
+    public DateTime? FromDate { get; set; }
+    public DateTime? ToDate { get; set; }
+    public List<AuditLogListItemViewModel> Logs { get; set; } = new();
+}
+
+public class SecurityDashboardViewModel
+{
+    public int AccessDeniedToday { get; set; }
+    public int SensitiveActionsToday { get; set; }
+    public int RejectedUploadsToday { get; set; }
 }

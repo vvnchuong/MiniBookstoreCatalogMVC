@@ -1,0 +1,50 @@
+@model BookUploadImageViewModel
+@{ ViewData["Title"] = "Thay ảnh bìa sách"; }
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Thay Ảnh Bìa Sách</h2>
+        <p class="page-description">[@Model.BookCode] @Model.Title</p>
+    </div>
+    <a asp-controller="Books" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-light">← Quay lại</a>
+</div>
+
+<div class="form-layout">
+    <form class="form-box" asp-controller="Books" asp-action="UploadImage"
+          asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        @if (!string.IsNullOrEmpty(Model.CurrentImageUrl))
+        {
+            <div class="form-group">
+                <label>Ảnh hiện tại</label>
+                <img src="@Model.CurrentImageUrl" style="max-width:200px;border-radius:8px;display:block" />
+            </div>
+        }
+        else
+        {
+            <div class="info-box">Sách này chưa có ảnh bìa.</div>
+        }
+
+        <div class="form-group">
+            <label>Chọn ảnh mới</label>
+            <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+            <small style="color:#64748b">Chỉ chấp nhận .jpg, .jpeg, .png, .webp — tối đa 2MB</small>
+        </div>
+
+        <button class="btn" type="submit">Upload</button>
+    </form>
+
+    @* <div class="form-hint-box">
+        <h4>🛡️ Quy tắc an toàn</h4>
+        <ul style="padding-left:18px;line-height:1.8;font-size:0.88rem">
+            <li>Chỉ chấp nhận đuôi file: .jpg, .jpeg, .png, .webp</li>
+            <li>Dung lượng tối đa 2MB</li>
+            <li>Tên file được đổi thành GUID ngẫu nhiên — không dùng tên gốc</li>
+            <li>Nếu file mới không hợp lệ, ảnh cũ vẫn được giữ nguyên</li>
+            <li>Ảnh cũ chỉ bị xóa sau khi ảnh mới lưu và DB cập nhật thành công</li>
+        </ul>
+    </div> *@
+</div>

@@ -1,70 +1,48 @@
 @model DashboardViewModel
 @{ ViewData["Title"] = "Dashboard"; }
 
-<div class="hero" style="padding:36px;margin-bottom:28px">
-    <div class="hero-icon"></div>
+<div class="hero">
     <h1 class="hero-title">Bookstore Admin Dashboard</h1>
-    <p class="hero-description">Tổng quan hệ thống quản lý sách</p>
 </div>
 
 <div class="stats-grid">
-    <div class="stat-card">
-        <div class="stat-number">@Model.TotalBooks</div>
-        <div class="stat-label">Tổng đầu sách (kể cả đã xóa)</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-number">@Model.ActiveBooks</div>
-        <div class="stat-label">Đang hoạt động</div>
-    </div>
-    <div class="stat-card" style="border-top-color:#ef4444">
-        <div class="stat-number">@Model.DeletedBooks</div>
-        <div class="stat-label">Đã xóa mềm (Trash)</div>
-    </div>
-    <div class="stat-card" style="border-top-color:#f59e0b">
-        <div class="stat-number">@Model.LowStockBooks</div>
-        <div class="stat-label">Cần nhập thêm</div>
-    </div>
-    <div class="stat-card" style="border-top-color:#ef4444">
-        <div class="stat-number">@Model.OutOfStockBooks</div>
-        <div class="stat-label">Hết hàng</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-number">@Model.TotalSales</div>
-        <div class="stat-label">Tổng giao dịch bán</div>
-    </div>
-    <div class="stat-card" style="border-top-color:#22c55e">
-        <div class="stat-number">@Model.TodaySales</div>
-        <div class="stat-label">Giao dịch hôm nay</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-number">@Model.TotalGenres</div>
-        <div class="stat-label">Thể loại</div>
-    </div>
+    <div class="stat-card"><div class="stat-number">@Model.TotalBooks</div><div class="stat-label">Tổng đầu sách</div></div>
+    <div class="stat-card"><div class="stat-number">@Model.ActiveBooks</div><div class="stat-label">Đang hoạt động</div></div>
+    <div class="stat-card" style="border-top-color:#ef4444"><div class="stat-number">@Model.DeletedBooks</div><div class="stat-label">Đã xóa mềm</div></div>
+    <div class="stat-card" style="border-top-color:#f59e0b"><div class="stat-number">@Model.LowStockBooks</div><div class="stat-label">Cần nhập thêm</div></div>
+    <div class="stat-card" style="border-top-color:#ef4444"><div class="stat-number">@Model.OutOfStockBooks</div><div class="stat-label">Hết hàng</div></div>
+    <div class="stat-card"><div class="stat-number">@Model.TotalSales</div><div class="stat-label">Tổng giao dịch</div></div>
+    <div class="stat-card" style="border-top-color:#22c55e"><div class="stat-number">@Model.TodaySales</div><div class="stat-label">Giao dịch hôm nay</div></div>
+    <div class="stat-card"><div class="stat-number">@Model.TotalGenres</div><div class="stat-label">Thể loại</div></div>
 </div>
 
-<div class="feature-grid" style="margin-top:28px">
-    <div class="feature-card">
-        <div class="feature-icon"></div>
-        <h3>Quản lý sách (CRUD)</h3>
-        <p>Thêm, sửa, xóa mềm và khôi phục sách. Có validation và concurrency protection.</p>
-        <a asp-controller="Books" asp-action="Index" class="btn btn-light">Xem danh sách →</a>
+@if (User.IsInRole("Admin") && ViewBag.SecurityStats != null)
+{
+    var sec = (SecurityDashboardViewModel)ViewBag.SecurityStats;
+    <h3 class="section-title" style="margin-top:28px">Security Dashboard</h3>
+    <div class="stats-grid">
+        <div class="stat-card" style="border-top-color:#f59e0b">
+            <div class="stat-number">@sec.AccessDeniedToday</div>
+            <div class="stat-label">AccessDenied hôm nay</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">@sec.SensitiveActionsToday</div>
+            <div class="stat-label">Thao tác nhạy cảm hôm nay</div>
+        </div>
+        <div class="stat-card" style="border-top-color:#ef4444">
+            <div class="stat-number">@sec.RejectedUploadsToday</div>
+            <div class="stat-label">Upload bị từ chối hôm nay</div>
+        </div>
     </div>
-    <div class="feature-card">
-        <div class="feature-icon"></div>
-        <h3>Trash & Restore</h3>
-        <p>Sách bị xóa vẫn được lưu trong Trash, có thể khôi phục bất cứ lúc nào.</p>
-        <a asp-controller="Books" asp-action="Trash" class="btn btn-light">Xem Trash →</a>
-    </div>
-    <div class="feature-card">
-        <div class="feature-icon"></div>
-        <h3>Health Check</h3>
-        <p>Kiểm tra trạng thái ứng dụng và database theo chuẩn liveness/readiness.</p>
-        <a href="/health/ready" class="btn btn-light">Xem Health →</a>
-    </div>
-    <div class="feature-card">
-        <div class="feature-icon"></div>
-        <h3>API + ProblemDetails</h3>
-        <p>API trả lỗi chuẩn ProblemDetails có traceId và errorCode để dò log.</p>
-        <a href="/api/books/9999" class="btn btn-light">Test API 404 →</a>
-    </div>
+}
+
+<h3 class="section-title" style="margin-top:28px">Truy cập nhanh</h3>
+<div class="header-actions">
+    <a asp-controller="Books" asp-action="Index" class="btn btn-light">Books</a>
+    <a asp-controller="Home" asp-action="HealthCheck" class="btn btn-light">Health UI</a>
+    <a asp-controller="Home" asp-action="ApiError" class="btn btn-light">API Demo UI</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-controller="AuditLogs" asp-action="Index" class="btn btn-light">Audit Logs</a>
+    }
 </div>
